@@ -1,0 +1,7 @@
+# system_processes: P1|P2
+eid,processes,vc,timestamp,props,event_type,msg_partner
+iP1,P1,P1:1;P2:0,0.0,,local,
+iP2,P2,P1:0;P2:1,0.0,,local,
+a1,P1,P1:2;P2:0,1.0,a1,local,
+a2,P1,P1:3;P2:0,2.0,a1|a2,local,
+b1,P2,P1:0;P2:2,3.0,b1,local,

@@ -315,75 +315,56 @@ class SlidingWindowGraph:
                 if not self._can_commute(event, edge_event):
                     continue
 
-                existing_target = self._has_edge_with_event(source_id, event)
-                if existing_target is None:
-                    # Build commutation diamond: source --event--> r --edge_event--> join
+                # Commutation diamond: source --event--> r --edge_event--> join.
+                # The first edge may already exist from another path, while the
+                # second is still missing, so the two are checked separately.
+                r_id = self._has_edge_with_event(source_id, event)
+                if r_id is None:
                     source_node = self.nodes[source_id]
                     r_frontier = source_node.frontier.successor(event, self.partial_order)
-
                     r_id = self._find_node_with_frontier(r_frontier)
                     if r_id is None:
-                        r_node = self._create_node(r_frontier)
-                        r_id = r_node.node_id
-
+                        r_id = self._create_node(r_frontier).node_id
                     self._add_edge(source_id, event, r_id, new_edges)
 
-                    r_node_obj = self.nodes[r_id]
-                    join_frontier = r_node_obj.frontier.successor(edge_event, self.partial_order)
+                if self._has_edge_with_event(r_id, edge_event) is None:
+                    join_frontier = self.nodes[r_id].frontier.successor(
+                        edge_event, self.partial_order
+                    )
                     join_id = self._find_node_with_frontier(join_frontier)
                     if join_id is None:
-                        join_node = self._create_node(join_frontier)
-                        join_id = join_node.node_id
-
-                    if self._has_edge_with_event(r_id, edge_event) is None:
-                        self._add_edge(r_id, edge_event, join_id, new_edges)
+                        join_id = self._create_node(join_frontier).node_id
+                    self._add_edge(r_id, edge_event, join_id, new_edges)
 
                 if source_id not in visited:
                     visited.add(source_id)
                     stack.append(source_id)
 
+    def _cut_size(self, node_id: int) -> int:
+        """Number of events in the cut represented by a node."""
+        mapping = self.nodes[node_id].frontier.process_to_event
+        return sum(ev.vector_clock._clock[p] for p, ev in mapping.items())
+
     def _propagate_summaries(self, new_edges: List[GraphEdge]) -> None:
         """
-        Propagate summaries through all new edges using a worklist.
+        Propagate summaries through all new edges.
 
-        Repeatedly processes edges whose source nodes have summaries,
-        until no new summaries are generated. This handles both the
-        current event's edges and cross-edges from backward propagation.
+        Edges are processed in increasing order of the size of their source
+        cut. Every edge adds one event, so all the edges entering a node are
+        processed before any edge leaving it, and a single pass suffices.
         """
-        # Build a worklist of edges to process
-        worklist = list(new_edges)
-        changed = True
-
-        while changed:
-            changed = False
-            next_worklist: List[GraphEdge] = []
-
-            for edge in worklist:
-                source_node = self.nodes.get(edge.source)
-                target_node = self.nodes.get(edge.target)
-                if source_node is None or target_node is None:
-                    continue
-                if not source_node.summaries:
-                    # Source has no summaries yet; retry later
-                    next_worklist.append(edge)
-                    continue
-
-                target_global = target_node.frontier.global_state()
-                state_event = Event(
-                    eid=edge.event.eid,
-                    process=edge.event.process,
-                    vector_clock=edge.event.vector_clock,
-                    timestamp=edge.event.timestamp,
-                    propositions=target_global,
-                )
-
-                for summary in list(source_node.summaries):
-                    new_summary = summary.update(state_event, self.formula)
-                    if new_summary not in target_node.summaries:
-                        target_node.summaries.add(new_summary)
-                        changed = True
-
-            worklist = next_worklist
+        for edge in sorted(new_edges, key=lambda e: self._cut_size(e.source)):
+            source_node = self.nodes[edge.source]
+            target_node = self.nodes[edge.target]
+            state_event = Event(
+                eid=edge.event.eid,
+                process=edge.event.process,
+                vector_clock=edge.event.vector_clock,
+                timestamp=edge.event.timestamp,
+                propositions=target_node.frontier.global_state(),
+            )
+            for summary in source_node.summaries:
+                target_node.summaries.add(summary.update(state_event, self.formula))
 
     def _update_covered_processes(self, event: Event) -> None:
         """
@@ -407,7 +388,10 @@ class SlidingWindowGraph:
                 if source_id in visited:
                     continue
                 visited.add(source_id)
-                self.nodes[source_id].covered_processes.add(proc)
+                # A cut that already contains the event is not covered by it.
+                source_node = self.nodes[source_id]
+                if source_node.frontier.process_to_event[proc] is not event:
+                    source_node.covered_processes.add(proc)
                 stack.append(source_id)
 
     def _remove_redundant_nodes(self) -> None:

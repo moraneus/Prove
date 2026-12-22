@@ -1,0 +1,1 @@
+(TRUE S (b1 & !b2)) & (TRUE S (b2 & !a1)) & (TRUE S (a1 & !a2))
