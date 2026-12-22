@@ -8,6 +8,7 @@ over partial order executions supplied as CSV trace files.
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 from pathlib import Path
 
@@ -54,6 +55,17 @@ def _build_parser() -> argparse.ArgumentParser:
         help="Maximum clock skew (epsilon) in time units (default: infinity)",
     )
     parser.add_argument(
+        "--reporting-slack",
+        type=float,
+        metavar="D",
+        help="Replay trace rows in report order with timestamp slack D (requires finite epsilon)",
+    )
+    parser.add_argument(
+        "--timestamp-pruning",
+        action="store_true",
+        help="Enable bounded-reporting pruning (requires --reporting-slack)",
+    )
+    parser.add_argument(
         "-o",
         "--output",
         choices=["silent", "normal", "verbose"],
@@ -84,7 +96,7 @@ def _build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--full-graph",
         action="store_true",
-        help="Keep all graph nodes for visualization (disables pruning)",
+        help="Record graph snapshots for step-by-step visualization",
     )
     parser.add_argument(
         "--stats",
@@ -140,7 +152,7 @@ def _run(args: argparse.Namespace) -> None:
 
     # Set up logger
     log_level = _resolve_log_level(args.output, args.debug)
-    stream = sys.stdout if args.output != "silent" else open("/dev/null", "w")
+    stream = sys.stdout if args.output != "silent" else open(os.devnull, "w")
     logger = MonitorLogger(level=log_level, stream=stream)
 
     # Parse property file
@@ -172,6 +184,8 @@ def _run(args: argparse.Namespace) -> None:
         epsilon=eps,
         logger=logger,
         full_graph=args.full_graph,
+        reporting_slack=args.reporting_slack,
+        timestamp_pruning=args.timestamp_pruning,
     )
     result = monitor._run_with_partial_order(trace_data.events, trace_data.partial_order)
 

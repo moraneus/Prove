@@ -8,7 +8,10 @@ temporal properties over partial order executions.
 
 from __future__ import annotations
 
+from collections import deque
 from dataclasses import dataclass
+from heapq import heappop, heappush
+from math import isfinite
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional
 
@@ -64,6 +67,9 @@ class EPLTLMonitor:
         epsilon: float = float("inf"),
         logger: Optional[MonitorLogger] = None,
         full_graph: bool = False,
+        *,
+        reporting_slack: Optional[float] = None,
+        timestamp_pruning: bool = False,
     ) -> None:
         """
         Initialize the monitor.
@@ -75,12 +81,24 @@ class EPLTLMonitor:
             logger: Optional logger for debug output.
             full_graph: If True, record graph snapshots for step-by-step
                        visualization (``--full-graph``).
+            reporting_slack: When supplied, replay events in report order with
+                             this upper bound on timestamp lateness.
+            timestamp_pruning: Remove frontiers behind expired events during replay.
         """
+        if reporting_slack is not None:
+            if not isfinite(reporting_slack) or reporting_slack < 0:
+                raise ValueError("Reporting slack must be finite and nonnegative")
+            if not isfinite(epsilon) or epsilon < 0:
+                raise ValueError("Report replay requires a finite, nonnegative clock skew")
+        if timestamp_pruning and reporting_slack is None:
+            raise ValueError("Timestamp pruning requires a reporting slack bound")
         self.formula: Formula = formula
         self.processes: frozenset[str] = frozenset(processes)
         self.epsilon: float = epsilon
         self.logger: MonitorLogger = logger or MonitorLogger(LogLevel.SILENT)
         self.full_graph: bool = full_graph
+        self.reporting_slack = reporting_slack
+        self.timestamp_pruning = timestamp_pruning
 
         # Will be initialized when events are provided
         self._graph: Optional[SlidingWindowGraph] = None
@@ -99,7 +117,7 @@ class EPLTLMonitor:
         returns the final verdict.
 
         Args:
-            events: All events in the execution.
+            events: All events in the execution, in report order for replay.
 
         Returns:
             MonitorResult with verdict and statistics.
@@ -168,6 +186,9 @@ class EPLTLMonitor:
         trace_file: Path,
         epsilon: Optional[float] = None,
         logger: Optional[MonitorLogger] = None,
+        *,
+        reporting_slack: Optional[float] = None,
+        timestamp_pruning: bool = False,
     ) -> "EPLTLMonitor":
         """
         Create monitor from property and trace files.
@@ -177,6 +198,8 @@ class EPLTLMonitor:
             trace_file: Path to trace CSV file.
             epsilon: Override epsilon (if not provided, uses file directive).
             logger: Optional logger.
+            reporting_slack: Replay the trace rows in report order using this bound.
+            timestamp_pruning: Enable pruning behind expired events during replay.
 
         Returns:
             Configured EPLTLMonitor ready to run.
@@ -207,6 +230,8 @@ class EPLTLMonitor:
             processes=trace_data.metadata.processes,
             epsilon=eps,
             logger=logger,
+            reporting_slack=reporting_slack,
+            timestamp_pruning=timestamp_pruning,
         )
         monitor._loaded_events = trace_data.events
         monitor._loaded_partial_order = trace_data.partial_order
@@ -296,16 +321,74 @@ class EPLTLMonitor:
         initial_set = set(initial_events.values())
         non_initial = [e for e in processing_order if e not in initial_set]
 
-        for event in non_initial:
-            self.logger.event_info(
-                event.eid,
-                event.process,
-                event.propositions,
+        if self.reporting_slack is None:
+            for event in non_initial:
+                self._process_event(self._graph, event)
+                self._graph.record_retained_frontiers()
+        else:
+            if len(processing_order) != len(events):
+                raise ValueError("Report replay requires an acyclic partial order")
+            self._replay_reports(
+                self._graph, events, initial_set, non_initial, self.reporting_slack
             )
-            self.logger.event_processed(event.eid, len(self._graph.nodes))
-            self._graph.process_event(event)
 
         return self.finalize()
+
+    def _process_event(self, graph: SlidingWindowGraph, event: Event) -> None:
+        self.logger.event_info(event.eid, event.process, event.propositions)
+        self.logger.event_processed(event.eid, len(graph.nodes))
+        graph.process_event(event)
+
+    def _replay_reports(
+        self,
+        graph: SlidingWindowGraph,
+        reports: List[Event],
+        initial_events: set[Event],
+        processing_order: List[Event],
+        reporting_slack: float,
+    ) -> None:
+        """Replay a finite report stream using the same order in both modes."""
+        if any(not isfinite(event.timestamp) for event in reports) or any(
+            left.timestamp > right.timestamp
+            for left, right in zip(processing_order, processing_order[1:])
+        ):
+            raise ValueError("Report replay requires finite, causally monotone timestamps")
+
+        t_max = max(event.timestamp for event in initial_events)
+        # The offline topological order breaks ties between equal timestamps.
+        rank = {event: index for index, event in enumerate(processing_order)}
+        buffered: list[tuple[float, int, Event]] = []
+        recent: deque[Event] = deque()
+        for report in reports:
+            if report in initial_events:
+                continue
+            if report.timestamp < t_max - reporting_slack:
+                raise ValueError(f"Report {report.eid!r} violates the reporting slack bound")
+            heappush(buffered, (report.timestamp, rank[report], report))
+            t_max = max(t_max, report.timestamp)
+            watermark = t_max - reporting_slack
+
+            # Both modes process the closed part of the report stream before pruning.
+            while buffered and buffered[0][0] < watermark:
+                _, _, event = heappop(buffered)
+                self._process_event(graph, event)
+                if self.timestamp_pruning:
+                    recent.append(event)
+
+            if self.timestamp_pruning:
+                anchors: Dict[str, Event] = {}
+                while recent and watermark - recent[0].timestamp > self.epsilon:
+                    event = recent.popleft()
+                    anchors[event.process] = event
+                if anchors:
+                    graph.prune_behind(anchors)
+            graph.record_retained_frontiers()
+
+        # Flush the final reports without inventing a later pruning cutoff.
+        while buffered:
+            _, _, event = heappop(buffered)
+            self._process_event(graph, event)
+            graph.record_retained_frontiers()
 
     def _identify_initial_events(
         self,

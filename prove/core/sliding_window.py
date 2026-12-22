@@ -127,6 +127,9 @@ class SlidingWindowGraph:
         self.edges: Set[GraphEdge] = set()
         self._next_node_id: int = 0
         self._nodes_removed: int = 0
+        self._timestamp_nodes_removed = 0
+        self._peak_live_frontiers = 0
+        self._peak_retained_frontiers = 1
         self._events_processed: int = 0
 
         # Adjacency: node_id -> list of (event, target_node_id)
@@ -169,6 +172,7 @@ class SlidingWindowGraph:
         self._next_node_id += 1
         node = GraphNode(node_id=nid, frontier=frontier)
         self.nodes[nid] = node
+        self._peak_live_frontiers = max(self._peak_live_frontiers, len(self.nodes))
         self._outgoing[nid] = []
         self._incoming[nid] = []
         self._frontier_to_node[frontier] = nid
@@ -412,6 +416,30 @@ class SlidingWindowGraph:
             self._remove_node(nid)
             self._nodes_removed += 1
 
+    def prune_behind(self, anchors: Dict[str, Event]) -> None:
+        """Drop frontiers omitting a processed predecessor of every pending event.
+
+        The caller supplies the newest such predecessor on each affected
+        process. This runs after summary propagation, so retained nodes
+        already carry the contributions of paths through the removed nodes.
+        """
+        obsolete = [
+            node_id
+            for node_id, node in self.nodes.items()
+            if any(
+                node.frontier.process_to_event[p].causally_before(anchor)
+                for p, anchor in anchors.items()
+            )
+        ]
+        for node_id in obsolete:
+            self._remove_node(node_id)
+        self._timestamp_nodes_removed += len(obsolete)
+        self._nodes_removed += len(obsolete)
+
+    def record_retained_frontiers(self) -> None:
+        """Sample the graph size after the pruning for a processing step."""
+        self._peak_retained_frontiers = max(self._peak_retained_frontiers, len(self.nodes))
+
     def _remove_node(self, node_id: int) -> None:
         """Remove a node and all its edges from the graph."""
         # Build edges to remove from adjacency lists (O(degree) instead of O(|E|))
@@ -487,6 +515,10 @@ class SlidingWindowGraph:
             "node_count": len(self.nodes),
             "edge_count": len(self.edges),
             "nodes_removed": self._nodes_removed,
+            "timestamp_nodes_removed": self._timestamp_nodes_removed,
+            "nodes_created": self._next_node_id,
+            "peak_live_frontiers": self._peak_live_frontiers,
+            "peak_retained_frontiers": self._peak_retained_frontiers,
             "max_summaries": max_summaries,
             "events_processed": self._events_processed,
         }

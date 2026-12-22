@@ -8,4 +8,4 @@ Based on the paper "Runtime Verification of Linear Temporal Properties
 over Partial Order Executions" by Doron Peled et al.
 """
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"

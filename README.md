@@ -514,6 +514,8 @@ python -m prove -p PROPERTY -t TRACE [options]
 | `-p, --property FILE` | EPLTL formula file (required) | — |
 | `-t, --trace FILE` | Trace CSV file (required) | — |
 | `-e, --epsilon N` | Maximum clock skew in time units | infinity |
+| `--reporting-slack D` | Replay the trace rows in report order, with timestamp slack `D` (needs a finite epsilon) | — |
+| `--timestamp-pruning` | Also remove frontiers behind expired events (needs `--reporting-slack`) | — |
 | `-o, --output MODE` | Output level: `silent`, `normal`, `verbose` | `normal` |
 | `-d, --debug N` | Debug level 0–3 | `0` |
 | `--visualize [FILE]` | Generate graph visualization (DOT format) | — |
@@ -521,6 +523,32 @@ python -m prove -p PROPERTY -t TRACE [options]
 | `--full-graph` | Keep all graph nodes (disable pruning) | — |
 | `--stats` | Print verification statistics | — |
 | `--version` | Show version and exit | — |
+
+### Report-order replay and timestamp pruning
+
+By default the whole trace is read first and the events are processed in a
+topological order of the partial order. With `--reporting-slack D` the rows of
+the trace are instead replayed in the order in which they appear, as reports
+arriving at an online monitor. `D` bounds how late a report may be: when a row
+is read, its timestamp may be at most `D` below the largest timestamp read so
+far. An event is buffered until no report with a smaller timestamp can still
+arrive, and is then processed. This requires a finite epsilon.
+
+`--timestamp-pruning` adds a second rule for removing frontiers. Once an event
+`e` is more than epsilon older than every event that can still be processed,
+it precedes all of them, so a frontier that still holds an earlier event of
+the same process can never be extended and is removed. This mainly helps when
+a process is idle, because the coverage rule never removes frontiers that are
+waiting for it.
+
+```bash
+python -m prove -p property.prop -t trace.csv -e 1.0 \
+    --reporting-slack 0.5 --timestamp-pruning --stats
+```
+
+Neither option changes the verdict. With `--stats`, the output also reports the
+number of frontiers removed by the timestamp rule, the number of nodes created,
+and the peak number of live and retained frontiers.
 
 ### Exit Codes
 

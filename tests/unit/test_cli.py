@@ -97,7 +97,7 @@ class TestVersion:
         """--version prints version string and exits 0."""
         result = _run_cli("--version")
         assert result.returncode == 0
-        assert "0.1.0" in result.stdout
+        assert "0.2.0" in result.stdout
 
 
 # ---------------------------------------------------------------------------

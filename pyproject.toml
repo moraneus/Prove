@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "prove"
-version = "0.1.0"
+version = "0.2.0"
 description = "PROVE: Partial oRder Verification Engine — Runtime verification of EPLTL properties over partial order executions"
 readme = "README.md"
 license = {text = "MIT"}
