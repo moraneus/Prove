@@ -28,6 +28,26 @@ Executions"* by Doron Peled et al.
 - Comprehensive trace file validator with 14 rule categories
 - Detailed statistics and configurable debug output
 
+## Versions
+
+Each release is a git tag. Use `git checkout <tag>` to get the exact code.
+
+| Tag | Contents |
+|-----|----------|
+| `v0.1.0-atva2026` | The version described in the ATVA 2026 paper. |
+| `v0.1.1` | The same, with three defects fixed (see below). |
+| `v0.2.0` | Adds report-order replay (`--reporting-slack`) and timestamp pruning (`--timestamp-pruning`). |
+
+**Note on `v0.1.0-atva2026`.** Three defects in the sliding window graph could
+lose valid linearizations, so a property that holds on some linearization could
+be reported as VIOLATED. No wrong SATISFIED verdict was observed. They are
+fixed from `v0.1.1` on, and
+`tests/integration/test_lost_linearizations.py` guards against them. The fix
+can also change the number of graph nodes and the running time.
+
+`prove --version` prints `0.1.0` for both `v0.1.0-atva2026` and `v0.1.1`; only
+the tag tells them apart.
+
 ## Installation
 
 PROVE can be installed in two ways. Pick the one that fits your environment:
