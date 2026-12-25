@@ -1,0 +1,60 @@
+{"scenario": "2pc_standby", "size": "1k", "epsilon": "0.5", "mode": "original", "time": 1.06, "mem_mb": 43.9, "created": 2858, "retained": 2858, "live": 2858, "ts_removed": 0, "satisfied": true}
+{"scenario": "2pc_standby", "size": "1k", "epsilon": "0.5", "mode": "augmented", "time": 0.34, "mem_mb": 26.1, "created": 2858, "retained": 12, "live": 36, "ts_removed": 2851, "satisfied": true}
+{"scenario": "2pc_standby", "size": "1k", "epsilon": "1", "mode": "original", "time": 2.37, "mem_mb": 66.3, "created": 6170, "retained": 6170, "live": 6170, "ts_removed": 0, "satisfied": true}
+{"scenario": "2pc_standby", "size": "1k", "epsilon": "1", "mode": "augmented", "time": 0.72, "mem_mb": 26.1, "created": 6170, "retained": 48, "live": 81, "ts_removed": 6158, "satisfied": true}
+{"scenario": "cassandra_standby", "size": "1k", "epsilon": "0.5", "mode": "original", "time": 0.24, "mem_mb": 29.5, "created": 1004, "retained": 1004, "live": 1004, "ts_removed": 0, "satisfied": true}
+{"scenario": "cassandra_standby", "size": "1k", "epsilon": "0.5", "mode": "augmented", "time": 0.08, "mem_mb": 25.3, "created": 1004, "retained": 6, "live": 6, "ts_removed": 998, "satisfied": true}
+{"scenario": "cassandra_standby", "size": "1k", "epsilon": "1", "mode": "original", "time": 0.24, "mem_mb": 29.5, "created": 1018, "retained": 1018, "live": 1018, "ts_removed": 0, "satisfied": true}
+{"scenario": "cassandra_standby", "size": "1k", "epsilon": "1", "mode": "augmented", "time": 0.08, "mem_mb": 25.6, "created": 1018, "retained": 12, "live": 12, "ts_removed": 1006, "satisfied": true}
+{"scenario": "uav_standby", "size": "1k", "epsilon": "0.5", "mode": "original", "time": 0.34, "mem_mb": 30.1, "created": 991, "retained": 991, "live": 991, "ts_removed": 0, "satisfied": true}
+{"scenario": "uav_standby", "size": "1k", "epsilon": "0.5", "mode": "augmented", "time": 0.15, "mem_mb": 25.7, "created": 991, "retained": 3, "live": 4, "ts_removed": 988, "satisfied": true}
+{"scenario": "uav_standby", "size": "1k", "epsilon": "1", "mode": "original", "time": 0.34, "mem_mb": 30.0, "created": 991, "retained": 991, "live": 991, "ts_removed": 0, "satisfied": true}
+{"scenario": "uav_standby", "size": "1k", "epsilon": "1", "mode": "augmented", "time": 0.17, "mem_mb": 25.7, "created": 991, "retained": 4, "live": 4, "ts_removed": 987, "satisfied": true}
+{"scenario": "race_standby", "size": "1k", "epsilon": "0.5", "mode": "original", "time": 5.24, "mem_mb": 111.7, "created": 6170, "retained": 6170, "live": 6170, "ts_removed": 0, "satisfied": true}
+{"scenario": "race_standby", "size": "1k", "epsilon": "0.5", "mode": "augmented", "time": 2.94, "mem_mb": 27.0, "created": 6170, "retained": 63, "live": 63, "ts_removed": 6107, "satisfied": true}
+{"scenario": "race_standby", "size": "1k", "epsilon": "1", "mode": "original", "time": 49.72, "mem_mb": 606.9, "created": 41810, "retained": 41810, "live": 41810, "ts_removed": 0, "satisfied": true}
+{"scenario": "race_standby", "size": "1k", "epsilon": "1", "mode": "augmented", "time": 27.15, "mem_mb": 29.2, "created": 41810, "retained": 243, "live": 243, "ts_removed": 41567, "satisfied": true}
+{"scenario": "race_silent", "size": "1k", "epsilon": "0.5", "mode": "original", "time": 2.21, "mem_mb": 45.6, "created": 4570, "retained": 1516, "live": 1516, "ts_removed": 0, "satisfied": true}
+{"scenario": "race_silent", "size": "1k", "epsilon": "0.5", "mode": "augmented", "time": 2.01, "mem_mb": 26.4, "created": 4570, "retained": 31, "live": 47, "ts_removed": 1485, "satisfied": true}
+{"scenario": "race_silent", "size": "1k", "epsilon": "1", "mode": "original", "time": 18.24, "mem_mb": 115.5, "created": 27275, "retained": 6646, "live": 6646, "ts_removed": 0, "satisfied": true}
+{"scenario": "race_silent", "size": "1k", "epsilon": "1", "mode": "augmented", "time": 16.9, "mem_mb": 28.6, "created": 27275, "retained": 81, "live": 227, "ts_removed": 24140, "satisfied": true}
+{"scenario": "2pc_standby", "size": "10k", "epsilon": "0.5", "mode": "original", "time": 138.78, "mem_mb": 208.7, "created": 27622, "retained": 27622, "live": 27622, "ts_removed": 0, "satisfied": true}
+{"scenario": "2pc_standby", "size": "10k", "epsilon": "0.5", "mode": "augmented", "time": 2.5, "mem_mb": 39.7, "created": 27622, "retained": 20, "live": 40, "ts_removed": 27602, "satisfied": true}
+{"scenario": "2pc_standby", "size": "10k", "epsilon": "1", "mode": "original", "time": 284.86, "mem_mb": 411.2, "created": 59855, "retained": 59855, "live": 59855, "ts_removed": 0, "satisfied": true}
+{"scenario": "2pc_standby", "size": "10k", "epsilon": "1", "mode": "augmented", "time": 6.33, "mem_mb": 40.0, "created": 59855, "retained": 64, "live": 97, "ts_removed": 59819, "satisfied": true}
+{"scenario": "cassandra_standby", "size": "10k", "epsilon": "0.5", "mode": "original", "time": 47.61, "mem_mb": 82.4, "created": 10011, "retained": 10011, "live": 10011, "ts_removed": 0, "satisfied": true}
+{"scenario": "cassandra_standby", "size": "10k", "epsilon": "0.5", "mode": "augmented", "time": 0.81, "mem_mb": 40.2, "created": 10011, "retained": 6, "live": 6, "ts_removed": 10005, "satisfied": true}
+{"scenario": "cassandra_standby", "size": "10k", "epsilon": "1", "mode": "original", "time": 47.93, "mem_mb": 82.6, "created": 10039, "retained": 10039, "live": 10039, "ts_removed": 0, "satisfied": true}
+{"scenario": "cassandra_standby", "size": "10k", "epsilon": "1", "mode": "augmented", "time": 0.81, "mem_mb": 40.0, "created": 10039, "retained": 12, "live": 12, "ts_removed": 10027, "satisfied": true}
+{"scenario": "uav_standby", "size": "10k", "epsilon": "0.5", "mode": "original", "time": 54.34, "mem_mb": 89.2, "created": 9991, "retained": 9991, "live": 9991, "ts_removed": 0, "satisfied": true}
+{"scenario": "uav_standby", "size": "10k", "epsilon": "0.5", "mode": "augmented", "time": 1.62, "mem_mb": 45.6, "created": 9991, "retained": 3, "live": 4, "ts_removed": 9988, "satisfied": true}
+{"scenario": "uav_standby", "size": "10k", "epsilon": "1", "mode": "original", "time": 57.6, "mem_mb": 89.1, "created": 9991, "retained": 9991, "live": 9991, "ts_removed": 0, "satisfied": true}
+{"scenario": "uav_standby", "size": "10k", "epsilon": "1", "mode": "augmented", "time": 1.55, "mem_mb": 45.5, "created": 9991, "retained": 3, "live": 4, "ts_removed": 9988, "satisfied": true}
+{"scenario": "race_standby", "size": "10k", "epsilon": "0.5", "mode": "original", "time": 346.71, "mem_mb": 888.1, "created": 61970, "retained": 61970, "live": 61970, "ts_removed": 0, "satisfied": true}
+{"scenario": "race_standby", "size": "10k", "epsilon": "0.5", "mode": "augmented", "time": 32.39, "mem_mb": 45.8, "created": 61970, "retained": 63, "live": 63, "ts_removed": 61907, "satisfied": true}
+{"scenario": "race_standby", "size": "10k", "epsilon": "1", "mode": "original", "timeout": 600}
+{"scenario": "race_standby", "size": "10k", "epsilon": "1", "mode": "augmented", "time": 280.8, "mem_mb": 48.2, "created": 421610, "retained": 243, "live": 243, "ts_removed": 421367, "satisfied": true}
+{"scenario": "race_silent", "size": "10k", "epsilon": "0.5", "mode": "original", "time": 54.1, "mem_mb": 229.3, "created": 45970, "retained": 15016, "live": 15016, "ts_removed": 0, "satisfied": true}
+{"scenario": "race_silent", "size": "10k", "epsilon": "0.5", "mode": "augmented", "time": 21.29, "mem_mb": 43.0, "created": 45970, "retained": 31, "live": 47, "ts_removed": 14985, "satisfied": true}
+{"scenario": "race_silent", "size": "10k", "epsilon": "1", "mode": "original", "time": 307.59, "mem_mb": 845.1, "created": 275675, "retained": 65146, "live": 65146, "ts_removed": 0, "satisfied": true}
+{"scenario": "race_silent", "size": "10k", "epsilon": "1", "mode": "augmented", "time": 175.47, "mem_mb": 45.1, "created": 275675, "retained": 81, "live": 227, "ts_removed": 244640, "satisfied": true}
+{"scenario": "2pc_standby", "size": "100k", "epsilon": "0.5", "mode": "original", "timeout": 600}
+{"scenario": "2pc_standby", "size": "100k", "epsilon": "0.5", "mode": "augmented", "time": 25.73, "mem_mb": 192.9, "created": 275867, "retained": 16, "live": 40, "ts_removed": 275860, "satisfied": true}
+{"scenario": "2pc_standby", "size": "100k", "epsilon": "1", "mode": "original", "timeout": 600}
+{"scenario": "2pc_standby", "size": "100k", "epsilon": "1", "mode": "augmented", "time": 81.85, "mem_mb": 183.9, "created": 598229, "retained": 64, "live": 97, "ts_removed": 598217, "satisfied": true}
+{"scenario": "cassandra_standby", "size": "100k", "epsilon": "0.5", "mode": "original", "timeout": 600}
+{"scenario": "cassandra_standby", "size": "100k", "epsilon": "0.5", "mode": "augmented", "time": 8.73, "mem_mb": 195.9, "created": 99996, "retained": 3, "live": 4, "ts_removed": 99994, "satisfied": true}
+{"scenario": "cassandra_standby", "size": "100k", "epsilon": "1", "mode": "original", "timeout": 600}
+{"scenario": "cassandra_standby", "size": "100k", "epsilon": "1", "mode": "augmented", "time": 8.48, "mem_mb": 200.8, "created": 99996, "retained": 4, "live": 6, "ts_removed": 99994, "satisfied": true}
+{"scenario": "uav_standby", "size": "100k", "epsilon": "0.5", "mode": "original", "timeout": 600}
+{"scenario": "uav_standby", "size": "100k", "epsilon": "0.5", "mode": "augmented", "time": 16.33, "mem_mb": 260.0, "created": 99991, "retained": 3, "live": 4, "ts_removed": 99989, "satisfied": true}
+{"scenario": "uav_standby", "size": "100k", "epsilon": "1", "mode": "original", "timeout": 600}
+{"scenario": "uav_standby", "size": "100k", "epsilon": "1", "mode": "augmented", "time": 18.29, "mem_mb": 256.6, "created": 99991, "retained": 3, "live": 4, "ts_removed": 99988, "satisfied": true}
+{"scenario": "race_standby", "size": "100k", "epsilon": "0.5", "mode": "original", "timeout": 600}
+{"scenario": "race_standby", "size": "100k", "epsilon": "0.5", "mode": "augmented", "time": 318.6, "mem_mb": 245.4, "created": 619970, "retained": 63, "live": 63, "ts_removed": 619907, "satisfied": true}
+{"scenario": "race_standby", "size": "100k", "epsilon": "1", "mode": "original", "timeout": 600}
+{"scenario": "race_standby", "size": "100k", "epsilon": "1", "mode": "augmented", "timeout": 600}
+{"scenario": "race_silent", "size": "100k", "epsilon": "0.5", "mode": "original", "timeout": 600}
+{"scenario": "race_silent", "size": "100k", "epsilon": "0.5", "mode": "augmented", "time": 204.35, "mem_mb": 217.6, "created": 459970, "retained": 31, "live": 47, "ts_removed": 149985, "satisfied": true}
+{"scenario": "race_silent", "size": "100k", "epsilon": "1", "mode": "original", "timeout": 600}
+{"scenario": "race_silent", "size": "100k", "epsilon": "1", "mode": "augmented", "timeout": 600}
