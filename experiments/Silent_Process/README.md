@@ -43,40 +43,60 @@ python experiments/Silent_Process/run_experiment.py
 ```
 
 The script derives the traces into `traces/` (not committed), runs every
-scenario at 1k, 10k and 100k events with ε ∈ {0.5, 1}, in both configurations,
-and writes `results.jsonl` and `results.md`. Both configurations replay the
-trace in report order with `--reporting-slack 0.5`; the augmented one adds
-`--timestamp-pruning`.
+scenario at 1k, 10k and 100k events with ε ∈ {0, 0.5, 1}, in both
+configurations, and writes `results.jsonl` and `results.md`. Both configurations
+replay the trace in report order with `--reporting-slack 0.5`; the augmented one
+adds `--timestamp-pruning`.
+
+### Verdict check
+
+The two configurations must always give the same verdict. For the standby
+scenarios the script also runs a third configuration, `reference`: the source
+trace, without the standby process, with the default options. It finishes on
+the long traces on which the original rule times out, so it gives a verdict to
+compare the augmented configuration with. `race_silent` removes events, so it
+has no reference.
+
+After the runs the script compares the verdicts of all runs that finished for
+the same scenario, size and ε. If two differ it reports them and exits with
+status 1. The summary line is also written to `results.md`.
+
+Runs already recorded in `results.jsonl` are kept unless they are repeated, so
+a subset can be rerun with `--scenarios`, `--sizes`, `--epsilons` or `--modes`.
 
 Useful options:
 
 | Option | Meaning | Default |
 |--------|---------|---------|
 | `--sizes 1k 10k` | Trace sizes to run | `1k 10k 100k` |
-| `--epsilons 0.5` | Clock-skew bounds | `0.5 1` |
+| `--epsilons 0.5` | Clock-skew bounds | `0 0.5 1` |
+| `--modes reference` | Configurations to run | `original augmented reference` |
 | `--scenarios race_silent` | Scenarios to run | all |
 | `--timeout N` | Seconds per run | `600` |
 | `--workers N` | Runs in parallel | `1` |
 | `--render-only` | Rebuild `results.md` from `results.jsonl` | — |
 
 With the original rule the long traces are expected to hit the timeout; a full
-run takes roughly half an hour with five workers and much longer with one.
+sequential run takes several hours.
 
 ## Results
 
 See [results.md](results.md). In short, on an Apple M1:
 
-- At 10k events the augmented configuration is 34 to 59 times faster on the
+- At 10k events the augmented configuration is 22 to 48 times faster on the
   2PC, Cassandra and UAV scenarios, and uses a fraction of the memory.
 - At 100k events the original rule exceeds the 600 s timeout in every scenario.
-  The augmented configuration finishes in 8 to 320 s, except for the two Race
+  The augmented configuration finishes in 6 to 250 s, except for the two Race
   scenarios at ε = 1, which also time out.
 - The peak number of retained frontiers stays constant as the trace grows with
   the augmented configuration, and grows linearly with the original rule.
-- On Race the gain in time is smaller (1.75 to 11 times at 10k), because most
+- On Race the gain in time is smaller (1.6 to 10.5 times at 10k), because most
   of the time is spent creating nodes, and both configurations create the same
   nodes.
-- The verdicts agree in every pair in which both configurations finished.
+- The verdicts agree in all 41 configurations in which at least two runs
+  finished: 38 `SATISFIED` and 3 `VIOLATED` (2PC at ε = 0). Of the other four,
+  two have a single finished run and two have none.
 
-The committed results come from a single run per configuration with five runs
-in parallel, so the times are indicative rather than precise.
+The committed results come from a single run per configuration. The original
+and augmented runs were executed one at a time; the reference runs for
+ε ∈ {0.5, 1} were executed four at a time, and only their verdicts are used.

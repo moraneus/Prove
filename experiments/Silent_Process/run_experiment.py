@@ -9,9 +9,17 @@ twice with the same report order and the same clock-skew bound:
     original   --reporting-slack D
     augmented  --reporting-slack D --timestamp-pruning
 
+For the standby scenarios a third run gives a reference verdict:
+
+    reference  the source trace, without the standby process, default options
+
 The script derives the traces into ``traces/`` (not committed), runs every
-configuration in a fresh Python process with a timeout, appends one JSON line
-per run to ``results.jsonl`` and writes the table to ``results.md``.
+configuration in a fresh Python process with a timeout, records one JSON line
+per run in ``results.jsonl`` and writes the table to ``results.md``. Runs that
+are already in ``results.jsonl`` and are not repeated are kept.
+
+The script exits with status 1 if two runs of the same scenario, size and
+epsilon finish with different verdicts.
 
 Usage (from the project root, with the virtual environment active):
     python experiments/Silent_Process/run_experiment.py
@@ -49,7 +57,9 @@ SCENARIOS: Dict[str, Tuple[str, str, List[str]]] = {
     "race_standby": ("Safety_Race", "safety_race.prop", ["standby", "A6"]),
     "race_silent": ("Safety_Race", "safety_race.prop", ["silence", "A5", "0.5"]),
 }
-MODES = ("original", "augmented")
+MODES = ("original", "augmented", "reference")
+SIZE_ORDER = {"1k": 0, "10k": 1, "100k": 2}
+Key = Tuple[str, str, str]
 
 
 def run_one(prop: str, trace: str, epsilon: float, mode: str, slack: float) -> None:
@@ -57,13 +67,16 @@ def run_one(prop: str, trace: str, epsilon: float, mode: str, slack: float) -> N
     from prove.core.monitor import EPLTLMonitor
 
     start = time.perf_counter()
-    monitor = EPLTLMonitor.from_files(
-        Path(prop),
-        Path(trace),
-        epsilon=epsilon,
-        reporting_slack=slack,
-        timestamp_pruning=(mode == "augmented"),
-    )
+    if mode == "reference":
+        monitor = EPLTLMonitor.from_files(Path(prop), Path(trace), epsilon=epsilon)
+    else:
+        monitor = EPLTLMonitor.from_files(
+            Path(prop),
+            Path(trace),
+            epsilon=epsilon,
+            reporting_slack=slack,
+            timestamp_pruning=(mode == "augmented"),
+        )
     result = monitor.run_from_trace()
     elapsed = time.perf_counter() - start
     stats = result.statistics
@@ -103,7 +116,10 @@ def launch(job: Tuple[str, str, str, str], slack: float, timeout: int) -> Dict[s
     """Run one configuration in a fresh process."""
     name, size, epsilon, mode = job
     prop = EXPERIMENTS / SCENARIOS[name][0] / SCENARIOS[name][1]
-    trace = TRACES / f"{name}_{size}.csv"
+    if mode == "reference":
+        trace = EXPERIMENTS / SCENARIOS[name][0] / "traces" / f"trace_{size}.csv"
+    else:
+        trace = TRACES / f"{name}_{size}.csv"
     command = [
         sys.executable,
         str(Path(__file__).resolve()),
@@ -141,31 +157,92 @@ def _cell(run: Optional[Dict[str, Any]], key: str) -> str:
     return f"{value:,}" if isinstance(value, int) else str(value)
 
 
-def render(results_file: Path, output: Path, note: str) -> None:
-    """Write the Markdown table from the JSON lines."""
-    runs: Dict[Tuple[str, str, str], Dict[str, Dict[str, Any]]] = {}
-    for line in results_file.read_text().splitlines():
-        run = json.loads(line)
-        runs.setdefault((run["scenario"], run["size"], run["epsilon"]), {})[run["mode"]] = run
+def has_reference(name: str) -> bool:
+    """A standby process leaves the source trace as a reference; silencing does not."""
+    return SCENARIOS[name][2][0] == "standby"
 
+
+def load(results_file: Path) -> Dict[Key, Dict[str, Dict[str, Any]]]:
+    """Read the JSON lines, grouped by (scenario, size, epsilon) and then by mode."""
+    runs: Dict[Key, Dict[str, Dict[str, Any]]] = {}
+    if results_file.exists():
+        for line in results_file.read_text().splitlines():
+            run = json.loads(line)
+            runs.setdefault((run["scenario"], run["size"], run["epsilon"]), {})[run["mode"]] = run
+    return dict(
+        sorted(
+            runs.items(), key=lambda kv: (SIZE_ORDER.get(kv[0][1], 9), kv[0][0], float(kv[0][2]))
+        )
+    )
+
+
+def save(runs: Dict[Key, Dict[str, Dict[str, Any]]], results_file: Path) -> None:
+    with results_file.open("w") as out:
+        for group in runs.values():
+            for mode in MODES:
+                if mode in group:
+                    out.write(json.dumps(group[mode]) + "\n")
+
+
+def check_verdicts(runs: Dict[Key, Dict[str, Dict[str, Any]]]) -> Tuple[List[str], str]:
+    """Compare the verdicts of the runs that finished, per scenario, size and epsilon."""
+    problems: List[str] = []
+    compared = single = none = satisfied = violated = 0
+    for key, group in runs.items():
+        verdicts = {mode: run["satisfied"] for mode, run in group.items() if "satisfied" in run}
+        for mode, run in group.items():
+            if "error" in run:
+                problems.append(f"{key} {mode}: error: {run['error']}")
+        if len(set(verdicts.values())) > 1:
+            problems.append(f"{key}: verdicts differ: {verdicts}")
+        if len(verdicts) >= 2:
+            compared += 1
+        elif len(verdicts) == 1:
+            single += 1
+        else:
+            none += 1
+        if verdicts:
+            satisfied += all(verdicts.values())
+            violated += not any(verdicts.values())
+    summary = (
+        f"Verdict check: {len(runs)} configurations; in {compared} at least two runs finished "
+        f"and were compared, in {single} only one run finished, in {none} none did. "
+        f"{satisfied} SAT, {violated} VIOL, {len(problems)} disagreement(s) or error(s)."
+    )
+    return problems, summary
+
+
+def render(runs: Dict[Key, Dict[str, Dict[str, Any]]], output: Path, note: str) -> None:
+    """Write the Markdown table."""
+    problems, summary = check_verdicts(runs)
     lines = [
         "# Silent_Process — Results",
         "",
         "Each cell shows the original rule followed by the augmented configuration",
         "(coverage rule, then coverage rule + timestamp pruning). `T/O` means the run",
-        "exceeded the timeout.",
+        "exceeded the timeout. `Reference` is the verdict of the source trace, without",
+        "the standby process, with the default options (`n/a` where the scenario",
+        "removes events, so the source trace is not a reference).",
         "",
         note,
         "",
-        "| Scenario | Events | ε | Verdict | Peak retained | Nodes created | Time (s) | Mem (MB) |",
-        "|----------|--------|---|---------|---------------|---------------|----------|----------|",
+        summary,
+        *[f"- **{problem}**" for problem in problems],
+        "",
+        "| Scenario | Events | ε | Verdict | Reference | Peak retained | Nodes created "
+        "| Time (s) | Mem (MB) |",
+        "|----------|--------|---|---------|-----------|---------------|---------------"
+        "|----------|----------|",
     ]
-    for (name, size, epsilon), pair in runs.items():
-        original, augmented = pair.get("original"), pair.get("augmented")
-        cells = [
-            f"{_cell(original, key)} → {_cell(augmented, key)}"
-            for key in ("satisfied", "retained", "created", "time", "mem_mb")
-        ]
+    for (name, size, epsilon), group in runs.items():
+        original, augmented = group.get("original"), group.get("augmented")
+
+        def pair(key: str) -> str:
+            return f"{_cell(original, key)} → {_cell(augmented, key)}"
+
+        reference = _cell(group.get("reference"), "satisfied") if has_reference(name) else "n/a"
+        cells = [pair("satisfied"), reference]
+        cells += [pair(key) for key in ("retained", "created", "time", "mem_mb")]
         lines.append(f"| {name} | {size} | {epsilon} | " + " | ".join(cells) + " |")
     output.write_text("\n".join(lines) + "\n")
 
@@ -178,8 +255,9 @@ def main() -> None:
 
     parser = argparse.ArgumentParser(description=__doc__.strip().splitlines()[0])
     parser.add_argument("--sizes", nargs="+", default=["1k", "10k", "100k"])
-    parser.add_argument("--epsilons", nargs="+", default=["0.5", "1"])
+    parser.add_argument("--epsilons", nargs="+", default=["0", "0.5", "1"])
     parser.add_argument("--scenarios", nargs="+", default=list(SCENARIOS), choices=list(SCENARIOS))
+    parser.add_argument("--modes", nargs="+", default=list(MODES), choices=list(MODES))
     parser.add_argument("--slack", type=float, default=0.5, help="Reporting slack D")
     parser.add_argument("--timeout", type=int, default=600, help="Seconds per run")
     parser.add_argument("--workers", type=int, default=1, help="Runs executed in parallel")
@@ -188,6 +266,7 @@ def main() -> None:
     parser.add_argument("--render-only", action="store_true", help="Only rebuild the table")
     args = parser.parse_args()
 
+    runs = load(args.results)
     if not args.render_only:
         make_traces(args.sizes)
         jobs = [
@@ -195,22 +274,31 @@ def main() -> None:
             for size in args.sizes
             for name in args.scenarios
             for epsilon in args.epsilons
-            for mode in MODES
+            for mode in args.modes
+            if mode != "reference" or has_reference(name)
         ]
-        with ThreadPoolExecutor(args.workers) as pool, args.results.open("w") as out:
+        with ThreadPoolExecutor(args.workers) as pool:
             for run in pool.map(lambda job: launch(job, args.slack, args.timeout), jobs):
-                out.write(json.dumps(run) + "\n")
-                out.flush()
-                print(run)
+                key = (run["scenario"], run["size"], run["epsilon"])
+                runs.setdefault(key, {})[run["mode"]] = run
+                save(runs, args.results)
+                print(run, flush=True)
+        runs = load(args.results)
 
     note = (
         f"Reporting slack D = {args.slack}, timeout {args.timeout}s per run, "
-        f"{args.workers} run(s) in parallel, one run per configuration. "
+        f"one run per configuration. "
         f"{platform.processor() or platform.machine()}, Python {platform.python_version()}. "
         f"_Generated {date.today().isoformat()}_"
     )
-    render(args.results, args.output, note)
+    render(runs, args.output, note)
     print(f"wrote {args.output}")
+    problems, summary = check_verdicts(runs)
+    print(summary)
+    if problems:
+        for problem in problems:
+            print("VERDICT CHECK FAILED:", problem, file=sys.stderr)
+        sys.exit(1)
 
 
 if __name__ == "__main__":
