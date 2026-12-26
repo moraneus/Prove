@@ -202,7 +202,7 @@ def draw_graph(panel: str, step: Step) -> List[str]:
                 out.append(f'<line {ends} stroke="#c8c8c8" stroke-width="1"/>')
     for u in sorted(created):
         x, y = node_xy(panel, u)
-        text = ",".join(u) if panel == "b" else f"{u[0]},{u[1]}"
+        text = ",".join(u)
         if u not in retained:
             out.append(
                 f'<circle cx="{x:.1f}" cy="{y:.1f}" r="19" fill="#fff" stroke="{GREY}" stroke-dasharray="4 3"/>'
@@ -305,7 +305,7 @@ def build_svg(runs: Dict[str, List[Step]], seconds: float = 2.5) -> str:
         static.append(f'<text x="{time_x(t)}" y="252" class="t">{t}</text>')
     static.append('<text x="882" y="236" class="t">t</text>')
     legend = [
-        "A node i,j,k is the frontier of the cut with i, j, k noninitial events of p₁, p₂, p₃ (k is omitted when p₃ is idle).",
+        "A node i,j,k is the frontier of the cut with i, j, k noninitial events of p₁, p₂, p₃.",
         "Filled node: retained. Thick border: maximal frontier. Dashed node, grey edges: removed.",
         "Solid, dashed, dotted black edges: events of p₁, p₂, p₃. Blue ring: the event being processed. "
         "Orange ring: below the cutoff in (d).",
