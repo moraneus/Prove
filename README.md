@@ -563,6 +563,11 @@ Neither option changes the verdict. With `--stats`, the output also reports the
 number of frontiers removed by the timestamp rule, the number of nodes created,
 and the peak number of live and retained frontiers.
 
+For a step-by-step picture of the two rules on a small execution, see the
+[animated example](experiments/Silent_Process/example/pruning_example.svg). It
+is explained, together with measurements on the case studies, in the
+[silent-process experiment](experiments/Silent_Process/README.md#a-small-example-step-by-step).
+
 ### Exit Codes
 
 | Code | Meaning |
