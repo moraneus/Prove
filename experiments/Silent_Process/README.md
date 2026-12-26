@@ -18,6 +18,41 @@ This experiment measures the other case. If one process stops reporting, it is
 never covered, so the coverage rule removes nothing and the window grows with
 the trace. The timestamp rule is then the only one that works.
 
+## A small example, step by step
+
+The animation shows both rules on a small execution of three processes with
+ε = 2 and D = 2. For i = 1, 2, 3, process p₁ executes αᵢ with timestamp 8i − 4
+and p₂ executes βᵢ with timestamp 8i − 3. In (b), p₃ executes γᵢ with timestamp
+8i − 2; in (c) and (d) it is idle. Each step processes one event.
+
+![Original rule and timestamp-based pruning, step by step](example/pruning_example.svg)
+
+- **(b) Original rule, p₃ executes γ₁, γ₂, γ₃.** The events αᵢ, βᵢ and γᵢ are
+  pairwise independent, so for each i the eight nodes that differ only in these
+  events form a Boolean lattice. Nodes are removed as soon as all three
+  processes are covered: 22 nodes generated, 15 removed.
+- **(c) Original rule, p₃ idle.** The idle process is never covered, so no node
+  is removed: 10 nodes generated, none removed.
+- **(d) Timestamp-based pruning, p₃ idle.** Once αᵢ and βᵢ are below the cutoff,
+  every node that does not contain them is removed: 10 nodes generated, 6
+  removed. The four nodes retained at the end are there because no later report
+  advances the largest timestamp.
+
+The graphs are not hand-drawn. `example/build_example.py` runs PROVE on the
+three configurations, records the sliding window graph after every event, and
+writes two files:
+
+| File | What it is |
+|------|------------|
+| `example/pruning_example.svg` | The animation above. It loops through the steps by itself. |
+| `example/pruning_example.html` | An interactive version with Back, Next, Play and a slider. Download it and open it in a browser; GitHub shows only its source. |
+
+To rebuild them, from the project root:
+
+```bash
+python experiments/Silent_Process/example/build_example.py
+```
+
 ## Scenarios
 
 Each scenario is one of the existing case-study traces with one silent process,

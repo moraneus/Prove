@@ -1,0 +1,751 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1010" width="900" role="img" aria-label="Step-by-step comparison of the original redundant-node rule and timestamp-based pruning">
+<style>
+    text { font-family: Helvetica, Arial, sans-serif; fill: #1a1a1a; }
+    .cap { font-size: 16px; font-weight: bold; }
+    .ttl { font-size: 14px; }
+    .lg { font-size: 12.5px; fill: #444; }
+    .p { font-size: 15px; font-style: italic; }
+    .e { font-size: 13px; text-anchor: middle; }
+    .t { font-size: 12px; text-anchor: middle; fill: #555; }
+    .n { font-size: 12px; text-anchor: middle; }
+    .f { opacity: 0; animation: show 25.0s step-end infinite; }
+    @keyframes show { 0% { opacity: 1; } 10.0000% { opacity: 0; } 100% { opacity: 0; } }
+    </style>
+<defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1a1a1a"/></marker><marker id="tipg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8a8a8a"/></marker></defs>
+<rect width="900" height="1010" fill="#ffffff"/>
+<text x="40" y="78" class="ttl">(a) Events and timestamps (ε = 2, D = 2). Process p₃ executes the events γᵢ only in (b).</text>
+<line x1="92" y1="124" x2="870" y2="124" stroke="#8a8a8a" stroke-width="0.8"/>
+<text x="62" y="129" class="p">p₁</text>
+<circle cx="110.0" cy="124" r="5.5" fill="#1a1a1a"/>
+<text x="110.0" y="104" class="e">ι₁</text>
+<line x1="92" y1="162" x2="870" y2="162" stroke="#8a8a8a" stroke-width="0.8"/>
+<text x="62" y="167" class="p">p₂</text>
+<circle cx="110.0" cy="162" r="5.5" fill="#1a1a1a"/>
+<text x="110.0" y="142" class="e">ι₂</text>
+<line x1="92" y1="200" x2="870" y2="200" stroke="#8a8a8a" stroke-width="0.8"/>
+<text x="62" y="205" class="p">p₃</text>
+<circle cx="110.0" cy="200" r="5.5" fill="#1a1a1a"/>
+<text x="110.0" y="180" class="e">ι₃</text>
+<text x="230.0" y="104" class="e">α₁</text>
+<text x="260.0" y="142" class="e">β₁</text>
+<text x="290.0" y="180" class="e">γ₁</text>
+<text x="470.0" y="104" class="e">α₂</text>
+<text x="500.0" y="142" class="e">β₂</text>
+<text x="530.0" y="180" class="e">γ₂</text>
+<text x="710.0" y="104" class="e">α₃</text>
+<text x="740.0" y="142" class="e">β₃</text>
+<text x="770.0" y="180" class="e">γ₃</text>
+<line x1="92" y1="232" x2="866" y2="232" stroke="#8a8a8a" stroke-width="0.8" marker-end="url(#tipg)"/>
+<line x1="110.0" y1="228" x2="110.0" y2="236" stroke="#8a8a8a"/>
+<text x="110.0" y="252" class="t">0</text>
+<line x1="230.0" y1="228" x2="230.0" y2="236" stroke="#8a8a8a"/>
+<text x="230.0" y="252" class="t">4</text>
+<line x1="350.0" y1="228" x2="350.0" y2="236" stroke="#8a8a8a"/>
+<text x="350.0" y="252" class="t">8</text>
+<line x1="470.0" y1="228" x2="470.0" y2="236" stroke="#8a8a8a"/>
+<text x="470.0" y="252" class="t">12</text>
+<line x1="590.0" y1="228" x2="590.0" y2="236" stroke="#8a8a8a"/>
+<text x="590.0" y="252" class="t">16</text>
+<line x1="710.0" y1="228" x2="710.0" y2="236" stroke="#8a8a8a"/>
+<text x="710.0" y="252" class="t">20</text>
+<line x1="830.0" y1="228" x2="830.0" y2="236" stroke="#8a8a8a"/>
+<text x="830.0" y="252" class="t">24</text>
+<text x="882" y="236" class="t">t</text>
+<text x="40" y="948" class="lg">A node i,j,k is the frontier of the cut with i, j, k noninitial events of p₁, p₂, p₃ (k is omitted when p₃ is idle).</text>
+<text x="40" y="967" class="lg">Filled node: retained. Thick border: maximal frontier. Dashed node, grey edges: removed.</text>
+<text x="40" y="986" class="lg">Solid, dashed, dotted black edges: events of p₁, p₂, p₃. Blue ring: the event being processed. Orange ring: below the cutoff in (d).</text>
+<g class="f" id="f0" style="animation-delay:0.0s">
+<text x="40" y="36" class="cap">Start: no event was processed. Each graph has only the initial node.</text>
+<circle cx="230.0" cy="124" r="5.5" fill="#fff" stroke="#1a1a1a" stroke-width="1.3"/>
+<circle cx="260.0" cy="162" r="5.5" fill="#fff" stroke="#1a1a1a" stroke-width="1.3"/>
+<circle cx="290.0" cy="200" r="5.5" fill="#fff" stroke="#9a9a9a" stroke-width="1.3"/>
+<circle cx="470.0" cy="124" r="5.5" fill="#fff" stroke="#1a1a1a" stroke-width="1.3"/>
+<circle cx="500.0" cy="162" r="5.5" fill="#fff" stroke="#1a1a1a" stroke-width="1.3"/>
+<circle cx="530.0" cy="200" r="5.5" fill="#fff" stroke="#9a9a9a" stroke-width="1.3"/>
+<circle cx="710.0" cy="124" r="5.5" fill="#fff" stroke="#1a1a1a" stroke-width="1.3"/>
+<circle cx="740.0" cy="162" r="5.5" fill="#fff" stroke="#1a1a1a" stroke-width="1.3"/>
+<circle cx="770.0" cy="200" r="5.5" fill="#fff" stroke="#9a9a9a" stroke-width="1.3"/>
+<text x="40" y="274" class="ttl">(b) Original rule, p₃ executes γ₁, γ₂, γ₃: 1 nodes generated, 1 retained, 0 removed.</text>
+<circle cx="60.0" cy="370.0" r="19" fill="#aabbee" stroke="#1f4e9c" stroke-width="3"/><text x="60.0" y="374.0" class="n" fill="#1a1a1a">0,0,0</text>
+<text x="40" y="514" class="ttl">(c) Original rule, p₃ idle: 1 nodes generated, 1 retained, 0 removed.</text>
+<circle cx="60.0" cy="610.0" r="19" fill="#aabbee" stroke="#1f4e9c" stroke-width="3"/><text x="60.0" y="614.0" class="n" fill="#1a1a1a">0,0</text>
+<text x="40" y="734" class="ttl">(d) Timestamp-based pruning, p₃ idle: 1 nodes generated, 1 retained, 0 removed.</text>
+<circle cx="60.0" cy="830.0" r="19" fill="#aabbee" stroke="#1f4e9c" stroke-width="3"/><text x="60.0" y="834.0" class="n" fill="#1a1a1a">0,0</text>
+</g>
+<g class="f" id="f1" style="animation-delay:2.5s">
+<text x="40" y="36" class="cap">Step 1 of 9: α₁ of p₁ is processed (t = 4).</text>
+<circle cx="230.0" cy="124" r="10" fill="none" stroke="#1f4e9c" stroke-width="2.5"/>
+<circle cx="230.0" cy="124" r="5.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1.3"/>
+<circle cx="260.0" cy="162" r="5.5" fill="#fff" stroke="#1a1a1a" stroke-width="1.3"/>
+<circle cx="290.0" cy="200" r="5.5" fill="#fff" stroke="#9a9a9a" stroke-width="1.3"/>
+<circle cx="470.0" cy="124" r="5.5" fill="#fff" stroke="#1a1a1a" stroke-width="1.3"/>
+<circle cx="500.0" cy="162" r="5.5" fill="#fff" stroke="#1a1a1a" stroke-width="1.3"/>
+<circle cx="530.0" cy="200" r="5.5" fill="#fff" stroke="#9a9a9a" stroke-width="1.3"/>
+<circle cx="710.0" cy="124" r="5.5" fill="#fff" stroke="#1a1a1a" stroke-width="1.3"/>
+<circle cx="740.0" cy="162" r="5.5" fill="#fff" stroke="#1a1a1a" stroke-width="1.3"/>
+<circle cx="770.0" cy="200" r="5.5" fill="#fff" stroke="#9a9a9a" stroke-width="1.3"/>
+<text x="40" y="274" class="ttl">(b) Original rule, p₃ executes γ₁, γ₂, γ₃: 2 nodes generated, 2 retained, 0 removed.</text>
+<line x1="76.2" y1="381.7" x2="128.2" y2="419.1" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#tip)"/>
+<circle cx="60.0" cy="370.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="60.0" y="374.0" class="n" fill="#1a1a1a">0,0,0</text>
+<circle cx="146.0" cy="432.0" r="19" fill="#aabbee" stroke="#1f4e9c" stroke-width="3"/><text x="146.0" y="436.0" class="n" fill="#1a1a1a">1,0,0</text>
+<text x="40" y="514" class="ttl">(c) Original rule, p₃ idle: 2 nodes generated, 2 retained, 0 removed.</text>
+<line x1="78.6" y1="617.2" x2="168.5" y2="652.0" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#tip)"/>
+<circle cx="60.0" cy="610.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="60.0" y="614.0" class="n" fill="#1a1a1a">0,0</text>
+<circle cx="189.0" cy="660.0" r="19" fill="#aabbee" stroke="#1f4e9c" stroke-width="3"/><text x="189.0" y="664.0" class="n" fill="#1a1a1a">1,0</text>
+<text x="40" y="734" class="ttl">(d) Timestamp-based pruning, p₃ idle: 2 nodes generated, 2 retained, 0 removed.</text>
+<line x1="78.6" y1="837.2" x2="168.5" y2="872.0" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#tip)"/>
+<circle cx="60.0" cy="830.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="60.0" y="834.0" class="n" fill="#1a1a1a">0,0</text>
+<circle cx="189.0" cy="880.0" r="19" fill="#aabbee" stroke="#1f4e9c" stroke-width="3"/><text x="189.0" y="884.0" class="n" fill="#1a1a1a">1,0</text>
+</g>
+<g class="f" id="f2" style="animation-delay:5.0s">
+<text x="40" y="36" class="cap">Step 2 of 9: β₁ of p₂ is processed (t = 5).</text>
+<circle cx="230.0" cy="124" r="10" fill="none" stroke="#c26a00" stroke-width="2"/>
+<circle cx="230.0" cy="124" r="5.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1.3"/>
+<circle cx="260.0" cy="162" r="10" fill="none" stroke="#c26a00" stroke-width="2"/>
+<circle cx="260.0" cy="162" r="14" fill="none" stroke="#1f4e9c" stroke-width="2.5"/>
+<circle cx="260.0" cy="162" r="5.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1.3"/>
+<circle cx="290.0" cy="200" r="5.5" fill="#fff" stroke="#9a9a9a" stroke-width="1.3"/>
+<circle cx="470.0" cy="124" r="5.5" fill="#fff" stroke="#1a1a1a" stroke-width="1.3"/>
+<circle cx="500.0" cy="162" r="5.5" fill="#fff" stroke="#1a1a1a" stroke-width="1.3"/>
+<circle cx="530.0" cy="200" r="5.5" fill="#fff" stroke="#9a9a9a" stroke-width="1.3"/>
+<circle cx="710.0" cy="124" r="5.5" fill="#fff" stroke="#1a1a1a" stroke-width="1.3"/>
+<circle cx="740.0" cy="162" r="5.5" fill="#fff" stroke="#1a1a1a" stroke-width="1.3"/>
+<circle cx="770.0" cy="200" r="5.5" fill="#fff" stroke="#9a9a9a" stroke-width="1.3"/>
+<text x="40" y="274" class="ttl">(b) Original rule, p₃ executes γ₁, γ₂, γ₃: 4 nodes generated, 4 retained, 0 removed.</text>
+<line x1="76.2" y1="381.7" x2="128.2" y2="419.1" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#tip)"/>
+<line x1="76.2" y1="358.3" x2="128.2" y2="320.9" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#tip)"/>
+<line x1="162.2" y1="319.7" x2="214.2" y2="357.1" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#tip)"/>
+<line x1="162.2" y1="420.3" x2="214.2" y2="382.9" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#tip)"/>
+<circle cx="60.0" cy="370.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="60.0" y="374.0" class="n" fill="#1a1a1a">0,0,0</text>
+<circle cx="146.0" cy="308.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="146.0" y="312.0" class="n" fill="#1a1a1a">0,1,0</text>
+<circle cx="146.0" cy="432.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="146.0" y="436.0" class="n" fill="#1a1a1a">1,0,0</text>
+<circle cx="232.0" cy="370.0" r="19" fill="#aabbee" stroke="#1f4e9c" stroke-width="3"/><text x="232.0" y="374.0" class="n" fill="#1a1a1a">1,1,0</text>
+<text x="40" y="514" class="ttl">(c) Original rule, p₃ idle: 4 nodes generated, 4 retained, 0 removed.</text>
+<line x1="78.6" y1="617.2" x2="168.5" y2="652.0" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#tip)"/>
+<line x1="78.6" y1="602.8" x2="168.5" y2="568.0" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#tip)"/>
+<line x1="207.6" y1="567.2" x2="297.5" y2="602.0" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#tip)"/>
+<line x1="207.6" y1="652.8" x2="297.5" y2="618.0" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#tip)"/>
+<circle cx="60.0" cy="610.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="60.0" y="614.0" class="n" fill="#1a1a1a">0,0</text>
+<circle cx="189.0" cy="560.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="189.0" y="564.0" class="n" fill="#1a1a1a">0,1</text>
+<circle cx="189.0" cy="660.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="189.0" y="664.0" class="n" fill="#1a1a1a">1,0</text>
+<circle cx="318.0" cy="610.0" r="19" fill="#aabbee" stroke="#1f4e9c" stroke-width="3"/><text x="318.0" y="614.0" class="n" fill="#1a1a1a">1,1</text>
+<text x="40" y="734" class="ttl">(d) Timestamp-based pruning, p₃ idle: 4 nodes generated, 1 retained, 3 removed.</text>
+<text x="40" y="753" class="lg">When the next event is reported, α₁ and β₁ are below the cutoff.</text>
+<line x1="78.6" y1="837.2" x2="168.5" y2="872.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="78.6" y1="822.8" x2="168.5" y2="788.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="207.6" y1="787.2" x2="297.5" y2="822.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="207.6" y1="872.8" x2="297.5" y2="838.0" stroke="#c8c8c8" stroke-width="1"/>
+<circle cx="60.0" cy="830.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="60.0" y="834.0" class="n" fill="#9a9a9a">0,0</text>
+<circle cx="189.0" cy="780.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="189.0" y="784.0" class="n" fill="#9a9a9a">0,1</text>
+<circle cx="189.0" cy="880.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="189.0" y="884.0" class="n" fill="#9a9a9a">1,0</text>
+<circle cx="318.0" cy="830.0" r="19" fill="#aabbee" stroke="#1f4e9c" stroke-width="3"/><text x="318.0" y="834.0" class="n" fill="#1a1a1a">1,1</text>
+</g>
+<g class="f" id="f3" style="animation-delay:7.5s">
+<text x="40" y="36" class="cap">Step 3 of 9: γ₁ of p₃ is processed (t = 6). In (c) and (d), p₃ is idle, so nothing changes there.</text>
+<circle cx="230.0" cy="124" r="10" fill="none" stroke="#c26a00" stroke-width="2"/>
+<circle cx="230.0" cy="124" r="5.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1.3"/>
+<circle cx="260.0" cy="162" r="10" fill="none" stroke="#c26a00" stroke-width="2"/>
+<circle cx="260.0" cy="162" r="5.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1.3"/>
+<circle cx="290.0" cy="200" r="10" fill="none" stroke="#1f4e9c" stroke-width="2.5"/>
+<circle cx="290.0" cy="200" r="5.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1.3"/>
+<circle cx="470.0" cy="124" r="5.5" fill="#fff" stroke="#1a1a1a" stroke-width="1.3"/>
+<circle cx="500.0" cy="162" r="5.5" fill="#fff" stroke="#1a1a1a" stroke-width="1.3"/>
+<circle cx="530.0" cy="200" r="5.5" fill="#fff" stroke="#9a9a9a" stroke-width="1.3"/>
+<circle cx="710.0" cy="124" r="5.5" fill="#fff" stroke="#1a1a1a" stroke-width="1.3"/>
+<circle cx="740.0" cy="162" r="5.5" fill="#fff" stroke="#1a1a1a" stroke-width="1.3"/>
+<circle cx="770.0" cy="200" r="5.5" fill="#fff" stroke="#9a9a9a" stroke-width="1.3"/>
+<text x="40" y="274" class="ttl">(b) Original rule, p₃ executes γ₁, γ₂, γ₃: 8 nodes generated, 7 retained, 1 removed.</text>
+<line x1="76.2" y1="381.7" x2="128.2" y2="419.1" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="76.2" y1="358.3" x2="128.2" y2="320.9" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="80.0" y1="370.0" x2="124.0" y2="370.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="162.2" y1="381.7" x2="214.2" y2="419.1" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#tip)"/>
+<line x1="162.2" y1="358.3" x2="214.2" y2="320.9" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#tip)"/>
+<line x1="162.2" y1="319.7" x2="214.2" y2="357.1" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#tip)"/>
+<line x1="166.0" y1="308.0" x2="210.0" y2="308.0" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="1.5 4" marker-end="url(#tip)"/>
+<line x1="248.2" y1="319.7" x2="300.2" y2="357.1" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#tip)"/>
+<line x1="162.2" y1="420.3" x2="214.2" y2="382.9" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#tip)"/>
+<line x1="166.0" y1="432.0" x2="210.0" y2="432.0" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="1.5 4" marker-end="url(#tip)"/>
+<line x1="248.2" y1="420.3" x2="300.2" y2="382.9" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#tip)"/>
+<line x1="252.0" y1="370.0" x2="296.0" y2="370.0" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="1.5 4" marker-end="url(#tip)"/>
+<circle cx="60.0" cy="370.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="60.0" y="374.0" class="n" fill="#9a9a9a">0,0,0</text>
+<circle cx="146.0" cy="370.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="146.0" y="374.0" class="n" fill="#1a1a1a">0,0,1</text>
+<circle cx="146.0" cy="308.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="146.0" y="312.0" class="n" fill="#1a1a1a">0,1,0</text>
+<circle cx="232.0" cy="308.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="232.0" y="312.0" class="n" fill="#1a1a1a">0,1,1</text>
+<circle cx="146.0" cy="432.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="146.0" y="436.0" class="n" fill="#1a1a1a">1,0,0</text>
+<circle cx="232.0" cy="432.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="232.0" y="436.0" class="n" fill="#1a1a1a">1,0,1</text>
+<circle cx="232.0" cy="370.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="232.0" y="374.0" class="n" fill="#1a1a1a">1,1,0</text>
+<circle cx="318.0" cy="370.0" r="19" fill="#aabbee" stroke="#1f4e9c" stroke-width="3"/><text x="318.0" y="374.0" class="n" fill="#1a1a1a">1,1,1</text>
+<text x="40" y="514" class="ttl">(c) Original rule, p₃ idle: 4 nodes generated, 4 retained, 0 removed.</text>
+<line x1="78.6" y1="617.2" x2="168.5" y2="652.0" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#tip)"/>
+<line x1="78.6" y1="602.8" x2="168.5" y2="568.0" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#tip)"/>
+<line x1="207.6" y1="567.2" x2="297.5" y2="602.0" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#tip)"/>
+<line x1="207.6" y1="652.8" x2="297.5" y2="618.0" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#tip)"/>
+<circle cx="60.0" cy="610.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="60.0" y="614.0" class="n" fill="#1a1a1a">0,0</text>
+<circle cx="189.0" cy="560.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="189.0" y="564.0" class="n" fill="#1a1a1a">0,1</text>
+<circle cx="189.0" cy="660.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="189.0" y="664.0" class="n" fill="#1a1a1a">1,0</text>
+<circle cx="318.0" cy="610.0" r="19" fill="#aabbee" stroke="#1f4e9c" stroke-width="3"/><text x="318.0" y="614.0" class="n" fill="#1a1a1a">1,1</text>
+<text x="40" y="734" class="ttl">(d) Timestamp-based pruning, p₃ idle: 4 nodes generated, 1 retained, 3 removed.</text>
+<line x1="78.6" y1="837.2" x2="168.5" y2="872.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="78.6" y1="822.8" x2="168.5" y2="788.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="207.6" y1="787.2" x2="297.5" y2="822.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="207.6" y1="872.8" x2="297.5" y2="838.0" stroke="#c8c8c8" stroke-width="1"/>
+<circle cx="60.0" cy="830.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="60.0" y="834.0" class="n" fill="#9a9a9a">0,0</text>
+<circle cx="189.0" cy="780.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="189.0" y="784.0" class="n" fill="#9a9a9a">0,1</text>
+<circle cx="189.0" cy="880.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="189.0" y="884.0" class="n" fill="#9a9a9a">1,0</text>
+<circle cx="318.0" cy="830.0" r="19" fill="#aabbee" stroke="#1f4e9c" stroke-width="3"/><text x="318.0" y="834.0" class="n" fill="#1a1a1a">1,1</text>
+</g>
+<g class="f" id="f4" style="animation-delay:10.0s">
+<text x="40" y="36" class="cap">Step 4 of 9: α₂ of p₁ is processed (t = 12).</text>
+<circle cx="230.0" cy="124" r="10" fill="none" stroke="#c26a00" stroke-width="2"/>
+<circle cx="230.0" cy="124" r="5.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1.3"/>
+<circle cx="260.0" cy="162" r="10" fill="none" stroke="#c26a00" stroke-width="2"/>
+<circle cx="260.0" cy="162" r="5.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1.3"/>
+<circle cx="290.0" cy="200" r="5.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1.3"/>
+<circle cx="470.0" cy="124" r="10" fill="none" stroke="#1f4e9c" stroke-width="2.5"/>
+<circle cx="470.0" cy="124" r="5.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1.3"/>
+<circle cx="500.0" cy="162" r="5.5" fill="#fff" stroke="#1a1a1a" stroke-width="1.3"/>
+<circle cx="530.0" cy="200" r="5.5" fill="#fff" stroke="#9a9a9a" stroke-width="1.3"/>
+<circle cx="710.0" cy="124" r="5.5" fill="#fff" stroke="#1a1a1a" stroke-width="1.3"/>
+<circle cx="740.0" cy="162" r="5.5" fill="#fff" stroke="#1a1a1a" stroke-width="1.3"/>
+<circle cx="770.0" cy="200" r="5.5" fill="#fff" stroke="#9a9a9a" stroke-width="1.3"/>
+<text x="40" y="274" class="ttl">(b) Original rule, p₃ executes γ₁, γ₂, γ₃: 9 nodes generated, 7 retained, 2 removed.</text>
+<line x1="76.2" y1="381.7" x2="128.2" y2="419.1" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="76.2" y1="358.3" x2="128.2" y2="320.9" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="80.0" y1="370.0" x2="124.0" y2="370.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="162.2" y1="381.7" x2="214.2" y2="419.1" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#tip)"/>
+<line x1="162.2" y1="358.3" x2="214.2" y2="320.9" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#tip)"/>
+<line x1="162.2" y1="319.7" x2="214.2" y2="357.1" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#tip)"/>
+<line x1="166.0" y1="308.0" x2="210.0" y2="308.0" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="1.5 4" marker-end="url(#tip)"/>
+<line x1="248.2" y1="319.7" x2="300.2" y2="357.1" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#tip)"/>
+<line x1="162.2" y1="420.3" x2="214.2" y2="382.9" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="166.0" y1="432.0" x2="210.0" y2="432.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="248.2" y1="420.3" x2="300.2" y2="382.9" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#tip)"/>
+<line x1="252.0" y1="370.0" x2="296.0" y2="370.0" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="1.5 4" marker-end="url(#tip)"/>
+<line x1="334.2" y1="381.7" x2="386.2" y2="419.1" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#tip)"/>
+<circle cx="60.0" cy="370.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="60.0" y="374.0" class="n" fill="#9a9a9a">0,0,0</text>
+<circle cx="146.0" cy="370.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="146.0" y="374.0" class="n" fill="#1a1a1a">0,0,1</text>
+<circle cx="146.0" cy="308.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="146.0" y="312.0" class="n" fill="#1a1a1a">0,1,0</text>
+<circle cx="232.0" cy="308.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="232.0" y="312.0" class="n" fill="#1a1a1a">0,1,1</text>
+<circle cx="146.0" cy="432.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="146.0" y="436.0" class="n" fill="#9a9a9a">1,0,0</text>
+<circle cx="232.0" cy="432.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="232.0" y="436.0" class="n" fill="#1a1a1a">1,0,1</text>
+<circle cx="232.0" cy="370.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="232.0" y="374.0" class="n" fill="#1a1a1a">1,1,0</text>
+<circle cx="318.0" cy="370.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="318.0" y="374.0" class="n" fill="#1a1a1a">1,1,1</text>
+<circle cx="404.0" cy="432.0" r="19" fill="#aabbee" stroke="#1f4e9c" stroke-width="3"/><text x="404.0" y="436.0" class="n" fill="#1a1a1a">2,1,1</text>
+<text x="40" y="514" class="ttl">(c) Original rule, p₃ idle: 5 nodes generated, 5 retained, 0 removed.</text>
+<line x1="78.6" y1="617.2" x2="168.5" y2="652.0" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#tip)"/>
+<line x1="78.6" y1="602.8" x2="168.5" y2="568.0" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#tip)"/>
+<line x1="207.6" y1="567.2" x2="297.5" y2="602.0" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#tip)"/>
+<line x1="207.6" y1="652.8" x2="297.5" y2="618.0" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#tip)"/>
+<line x1="336.6" y1="617.2" x2="426.5" y2="652.0" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#tip)"/>
+<circle cx="60.0" cy="610.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="60.0" y="614.0" class="n" fill="#1a1a1a">0,0</text>
+<circle cx="189.0" cy="560.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="189.0" y="564.0" class="n" fill="#1a1a1a">0,1</text>
+<circle cx="189.0" cy="660.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="189.0" y="664.0" class="n" fill="#1a1a1a">1,0</text>
+<circle cx="318.0" cy="610.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="318.0" y="614.0" class="n" fill="#1a1a1a">1,1</text>
+<circle cx="447.0" cy="660.0" r="19" fill="#aabbee" stroke="#1f4e9c" stroke-width="3"/><text x="447.0" y="664.0" class="n" fill="#1a1a1a">2,1</text>
+<text x="40" y="734" class="ttl">(d) Timestamp-based pruning, p₃ idle: 5 nodes generated, 2 retained, 3 removed.</text>
+<line x1="78.6" y1="837.2" x2="168.5" y2="872.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="78.6" y1="822.8" x2="168.5" y2="788.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="207.6" y1="787.2" x2="297.5" y2="822.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="207.6" y1="872.8" x2="297.5" y2="838.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="336.6" y1="837.2" x2="426.5" y2="872.0" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#tip)"/>
+<circle cx="60.0" cy="830.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="60.0" y="834.0" class="n" fill="#9a9a9a">0,0</text>
+<circle cx="189.0" cy="780.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="189.0" y="784.0" class="n" fill="#9a9a9a">0,1</text>
+<circle cx="189.0" cy="880.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="189.0" y="884.0" class="n" fill="#9a9a9a">1,0</text>
+<circle cx="318.0" cy="830.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="318.0" y="834.0" class="n" fill="#1a1a1a">1,1</text>
+<circle cx="447.0" cy="880.0" r="19" fill="#aabbee" stroke="#1f4e9c" stroke-width="3"/><text x="447.0" y="884.0" class="n" fill="#1a1a1a">2,1</text>
+</g>
+<g class="f" id="f5" style="animation-delay:12.5s">
+<text x="40" y="36" class="cap">Step 5 of 9: β₂ of p₂ is processed (t = 13).</text>
+<circle cx="230.0" cy="124" r="10" fill="none" stroke="#c26a00" stroke-width="2"/>
+<circle cx="230.0" cy="124" r="5.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1.3"/>
+<circle cx="260.0" cy="162" r="10" fill="none" stroke="#c26a00" stroke-width="2"/>
+<circle cx="260.0" cy="162" r="5.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1.3"/>
+<circle cx="290.0" cy="200" r="5.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1.3"/>
+<circle cx="470.0" cy="124" r="10" fill="none" stroke="#c26a00" stroke-width="2"/>
+<circle cx="470.0" cy="124" r="5.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1.3"/>
+<circle cx="500.0" cy="162" r="10" fill="none" stroke="#c26a00" stroke-width="2"/>
+<circle cx="500.0" cy="162" r="14" fill="none" stroke="#1f4e9c" stroke-width="2.5"/>
+<circle cx="500.0" cy="162" r="5.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1.3"/>
+<circle cx="530.0" cy="200" r="5.5" fill="#fff" stroke="#9a9a9a" stroke-width="1.3"/>
+<circle cx="710.0" cy="124" r="5.5" fill="#fff" stroke="#1a1a1a" stroke-width="1.3"/>
+<circle cx="740.0" cy="162" r="5.5" fill="#fff" stroke="#1a1a1a" stroke-width="1.3"/>
+<circle cx="770.0" cy="200" r="5.5" fill="#fff" stroke="#9a9a9a" stroke-width="1.3"/>
+<text x="40" y="274" class="ttl">(b) Original rule, p₃ executes γ₁, γ₂, γ₃: 11 nodes generated, 7 retained, 4 removed.</text>
+<line x1="76.2" y1="381.7" x2="128.2" y2="419.1" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="76.2" y1="358.3" x2="128.2" y2="320.9" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="80.0" y1="370.0" x2="124.0" y2="370.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="162.2" y1="381.7" x2="214.2" y2="419.1" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#tip)"/>
+<line x1="162.2" y1="358.3" x2="214.2" y2="320.9" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#tip)"/>
+<line x1="162.2" y1="319.7" x2="214.2" y2="357.1" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="166.0" y1="308.0" x2="210.0" y2="308.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="248.2" y1="319.7" x2="300.2" y2="357.1" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#tip)"/>
+<line x1="162.2" y1="420.3" x2="214.2" y2="382.9" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="166.0" y1="432.0" x2="210.0" y2="432.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="248.2" y1="420.3" x2="300.2" y2="382.9" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#tip)"/>
+<line x1="252.0" y1="370.0" x2="296.0" y2="370.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="334.2" y1="381.7" x2="386.2" y2="419.1" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#tip)"/>
+<line x1="334.2" y1="358.3" x2="386.2" y2="320.9" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#tip)"/>
+<line x1="420.2" y1="319.7" x2="472.2" y2="357.1" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#tip)"/>
+<line x1="420.2" y1="420.3" x2="472.2" y2="382.9" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#tip)"/>
+<circle cx="60.0" cy="370.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="60.0" y="374.0" class="n" fill="#9a9a9a">0,0,0</text>
+<circle cx="146.0" cy="370.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="146.0" y="374.0" class="n" fill="#1a1a1a">0,0,1</text>
+<circle cx="146.0" cy="308.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="146.0" y="312.0" class="n" fill="#9a9a9a">0,1,0</text>
+<circle cx="232.0" cy="308.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="232.0" y="312.0" class="n" fill="#1a1a1a">0,1,1</text>
+<circle cx="146.0" cy="432.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="146.0" y="436.0" class="n" fill="#9a9a9a">1,0,0</text>
+<circle cx="232.0" cy="432.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="232.0" y="436.0" class="n" fill="#1a1a1a">1,0,1</text>
+<circle cx="232.0" cy="370.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="232.0" y="374.0" class="n" fill="#9a9a9a">1,1,0</text>
+<circle cx="318.0" cy="370.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="318.0" y="374.0" class="n" fill="#1a1a1a">1,1,1</text>
+<circle cx="404.0" cy="308.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="404.0" y="312.0" class="n" fill="#1a1a1a">1,2,1</text>
+<circle cx="404.0" cy="432.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="404.0" y="436.0" class="n" fill="#1a1a1a">2,1,1</text>
+<circle cx="490.0" cy="370.0" r="19" fill="#aabbee" stroke="#1f4e9c" stroke-width="3"/><text x="490.0" y="374.0" class="n" fill="#1a1a1a">2,2,1</text>
+<text x="40" y="514" class="ttl">(c) Original rule, p₃ idle: 7 nodes generated, 7 retained, 0 removed.</text>
+<line x1="78.6" y1="617.2" x2="168.5" y2="652.0" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#tip)"/>
+<line x1="78.6" y1="602.8" x2="168.5" y2="568.0" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#tip)"/>
+<line x1="207.6" y1="567.2" x2="297.5" y2="602.0" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#tip)"/>
+<line x1="207.6" y1="652.8" x2="297.5" y2="618.0" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#tip)"/>
+<line x1="336.6" y1="617.2" x2="426.5" y2="652.0" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#tip)"/>
+<line x1="336.6" y1="602.8" x2="426.5" y2="568.0" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#tip)"/>
+<line x1="465.6" y1="567.2" x2="555.5" y2="602.0" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#tip)"/>
+<line x1="465.6" y1="652.8" x2="555.5" y2="618.0" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#tip)"/>
+<circle cx="60.0" cy="610.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="60.0" y="614.0" class="n" fill="#1a1a1a">0,0</text>
+<circle cx="189.0" cy="560.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="189.0" y="564.0" class="n" fill="#1a1a1a">0,1</text>
+<circle cx="189.0" cy="660.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="189.0" y="664.0" class="n" fill="#1a1a1a">1,0</text>
+<circle cx="318.0" cy="610.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="318.0" y="614.0" class="n" fill="#1a1a1a">1,1</text>
+<circle cx="447.0" cy="560.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="447.0" y="564.0" class="n" fill="#1a1a1a">1,2</text>
+<circle cx="447.0" cy="660.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="447.0" y="664.0" class="n" fill="#1a1a1a">2,1</text>
+<circle cx="576.0" cy="610.0" r="19" fill="#aabbee" stroke="#1f4e9c" stroke-width="3"/><text x="576.0" y="614.0" class="n" fill="#1a1a1a">2,2</text>
+<text x="40" y="734" class="ttl">(d) Timestamp-based pruning, p₃ idle: 7 nodes generated, 1 retained, 6 removed.</text>
+<text x="40" y="753" class="lg">When the next event is reported, α₂ and β₂ are below the cutoff.</text>
+<line x1="78.6" y1="837.2" x2="168.5" y2="872.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="78.6" y1="822.8" x2="168.5" y2="788.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="207.6" y1="787.2" x2="297.5" y2="822.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="207.6" y1="872.8" x2="297.5" y2="838.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="336.6" y1="837.2" x2="426.5" y2="872.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="336.6" y1="822.8" x2="426.5" y2="788.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="465.6" y1="787.2" x2="555.5" y2="822.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="465.6" y1="872.8" x2="555.5" y2="838.0" stroke="#c8c8c8" stroke-width="1"/>
+<circle cx="60.0" cy="830.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="60.0" y="834.0" class="n" fill="#9a9a9a">0,0</text>
+<circle cx="189.0" cy="780.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="189.0" y="784.0" class="n" fill="#9a9a9a">0,1</text>
+<circle cx="189.0" cy="880.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="189.0" y="884.0" class="n" fill="#9a9a9a">1,0</text>
+<circle cx="318.0" cy="830.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="318.0" y="834.0" class="n" fill="#9a9a9a">1,1</text>
+<circle cx="447.0" cy="780.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="447.0" y="784.0" class="n" fill="#9a9a9a">1,2</text>
+<circle cx="447.0" cy="880.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="447.0" y="884.0" class="n" fill="#9a9a9a">2,1</text>
+<circle cx="576.0" cy="830.0" r="19" fill="#aabbee" stroke="#1f4e9c" stroke-width="3"/><text x="576.0" y="834.0" class="n" fill="#1a1a1a">2,2</text>
+</g>
+<g class="f" id="f6" style="animation-delay:15.0s">
+<text x="40" y="36" class="cap">Step 6 of 9: γ₂ of p₃ is processed (t = 14). In (c) and (d), p₃ is idle, so nothing changes there.</text>
+<circle cx="230.0" cy="124" r="10" fill="none" stroke="#c26a00" stroke-width="2"/>
+<circle cx="230.0" cy="124" r="5.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1.3"/>
+<circle cx="260.0" cy="162" r="10" fill="none" stroke="#c26a00" stroke-width="2"/>
+<circle cx="260.0" cy="162" r="5.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1.3"/>
+<circle cx="290.0" cy="200" r="5.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1.3"/>
+<circle cx="470.0" cy="124" r="10" fill="none" stroke="#c26a00" stroke-width="2"/>
+<circle cx="470.0" cy="124" r="5.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1.3"/>
+<circle cx="500.0" cy="162" r="10" fill="none" stroke="#c26a00" stroke-width="2"/>
+<circle cx="500.0" cy="162" r="5.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1.3"/>
+<circle cx="530.0" cy="200" r="10" fill="none" stroke="#1f4e9c" stroke-width="2.5"/>
+<circle cx="530.0" cy="200" r="5.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1.3"/>
+<circle cx="710.0" cy="124" r="5.5" fill="#fff" stroke="#1a1a1a" stroke-width="1.3"/>
+<circle cx="740.0" cy="162" r="5.5" fill="#fff" stroke="#1a1a1a" stroke-width="1.3"/>
+<circle cx="770.0" cy="200" r="5.5" fill="#fff" stroke="#9a9a9a" stroke-width="1.3"/>
+<text x="40" y="274" class="ttl">(b) Original rule, p₃ executes γ₁, γ₂, γ₃: 15 nodes generated, 7 retained, 8 removed.</text>
+<line x1="76.2" y1="381.7" x2="128.2" y2="419.1" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="76.2" y1="358.3" x2="128.2" y2="320.9" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="80.0" y1="370.0" x2="124.0" y2="370.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="162.2" y1="381.7" x2="214.2" y2="419.1" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="162.2" y1="358.3" x2="214.2" y2="320.9" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="162.2" y1="319.7" x2="214.2" y2="357.1" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="166.0" y1="308.0" x2="210.0" y2="308.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="248.2" y1="319.7" x2="300.2" y2="357.1" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="162.2" y1="420.3" x2="214.2" y2="382.9" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="166.0" y1="432.0" x2="210.0" y2="432.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="248.2" y1="420.3" x2="300.2" y2="382.9" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="252.0" y1="370.0" x2="296.0" y2="370.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="334.2" y1="381.7" x2="386.2" y2="419.1" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="334.2" y1="358.3" x2="386.2" y2="320.9" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="338.0" y1="370.0" x2="382.0" y2="370.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="420.2" y1="381.7" x2="472.2" y2="419.1" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#tip)"/>
+<line x1="420.2" y1="358.3" x2="472.2" y2="320.9" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#tip)"/>
+<line x1="420.2" y1="319.7" x2="472.2" y2="357.1" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#tip)"/>
+<line x1="424.0" y1="308.0" x2="468.0" y2="308.0" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="1.5 4" marker-end="url(#tip)"/>
+<line x1="506.2" y1="319.7" x2="558.2" y2="357.1" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#tip)"/>
+<line x1="420.2" y1="420.3" x2="472.2" y2="382.9" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#tip)"/>
+<line x1="424.0" y1="432.0" x2="468.0" y2="432.0" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="1.5 4" marker-end="url(#tip)"/>
+<line x1="506.2" y1="420.3" x2="558.2" y2="382.9" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#tip)"/>
+<line x1="510.0" y1="370.0" x2="554.0" y2="370.0" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="1.5 4" marker-end="url(#tip)"/>
+<circle cx="60.0" cy="370.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="60.0" y="374.0" class="n" fill="#9a9a9a">0,0,0</text>
+<circle cx="146.0" cy="370.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="146.0" y="374.0" class="n" fill="#9a9a9a">0,0,1</text>
+<circle cx="146.0" cy="308.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="146.0" y="312.0" class="n" fill="#9a9a9a">0,1,0</text>
+<circle cx="232.0" cy="308.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="232.0" y="312.0" class="n" fill="#9a9a9a">0,1,1</text>
+<circle cx="146.0" cy="432.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="146.0" y="436.0" class="n" fill="#9a9a9a">1,0,0</text>
+<circle cx="232.0" cy="432.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="232.0" y="436.0" class="n" fill="#9a9a9a">1,0,1</text>
+<circle cx="232.0" cy="370.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="232.0" y="374.0" class="n" fill="#9a9a9a">1,1,0</text>
+<circle cx="318.0" cy="370.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="318.0" y="374.0" class="n" fill="#9a9a9a">1,1,1</text>
+<circle cx="404.0" cy="370.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="404.0" y="374.0" class="n" fill="#1a1a1a">1,1,2</text>
+<circle cx="404.0" cy="308.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="404.0" y="312.0" class="n" fill="#1a1a1a">1,2,1</text>
+<circle cx="490.0" cy="308.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="490.0" y="312.0" class="n" fill="#1a1a1a">1,2,2</text>
+<circle cx="404.0" cy="432.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="404.0" y="436.0" class="n" fill="#1a1a1a">2,1,1</text>
+<circle cx="490.0" cy="432.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="490.0" y="436.0" class="n" fill="#1a1a1a">2,1,2</text>
+<circle cx="490.0" cy="370.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="490.0" y="374.0" class="n" fill="#1a1a1a">2,2,1</text>
+<circle cx="576.0" cy="370.0" r="19" fill="#aabbee" stroke="#1f4e9c" stroke-width="3"/><text x="576.0" y="374.0" class="n" fill="#1a1a1a">2,2,2</text>
+<text x="40" y="514" class="ttl">(c) Original rule, p₃ idle: 7 nodes generated, 7 retained, 0 removed.</text>
+<line x1="78.6" y1="617.2" x2="168.5" y2="652.0" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#tip)"/>
+<line x1="78.6" y1="602.8" x2="168.5" y2="568.0" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#tip)"/>
+<line x1="207.6" y1="567.2" x2="297.5" y2="602.0" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#tip)"/>
+<line x1="207.6" y1="652.8" x2="297.5" y2="618.0" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#tip)"/>
+<line x1="336.6" y1="617.2" x2="426.5" y2="652.0" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#tip)"/>
+<line x1="336.6" y1="602.8" x2="426.5" y2="568.0" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#tip)"/>
+<line x1="465.6" y1="567.2" x2="555.5" y2="602.0" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#tip)"/>
+<line x1="465.6" y1="652.8" x2="555.5" y2="618.0" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#tip)"/>
+<circle cx="60.0" cy="610.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="60.0" y="614.0" class="n" fill="#1a1a1a">0,0</text>
+<circle cx="189.0" cy="560.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="189.0" y="564.0" class="n" fill="#1a1a1a">0,1</text>
+<circle cx="189.0" cy="660.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="189.0" y="664.0" class="n" fill="#1a1a1a">1,0</text>
+<circle cx="318.0" cy="610.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="318.0" y="614.0" class="n" fill="#1a1a1a">1,1</text>
+<circle cx="447.0" cy="560.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="447.0" y="564.0" class="n" fill="#1a1a1a">1,2</text>
+<circle cx="447.0" cy="660.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="447.0" y="664.0" class="n" fill="#1a1a1a">2,1</text>
+<circle cx="576.0" cy="610.0" r="19" fill="#aabbee" stroke="#1f4e9c" stroke-width="3"/><text x="576.0" y="614.0" class="n" fill="#1a1a1a">2,2</text>
+<text x="40" y="734" class="ttl">(d) Timestamp-based pruning, p₃ idle: 7 nodes generated, 1 retained, 6 removed.</text>
+<line x1="78.6" y1="837.2" x2="168.5" y2="872.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="78.6" y1="822.8" x2="168.5" y2="788.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="207.6" y1="787.2" x2="297.5" y2="822.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="207.6" y1="872.8" x2="297.5" y2="838.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="336.6" y1="837.2" x2="426.5" y2="872.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="336.6" y1="822.8" x2="426.5" y2="788.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="465.6" y1="787.2" x2="555.5" y2="822.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="465.6" y1="872.8" x2="555.5" y2="838.0" stroke="#c8c8c8" stroke-width="1"/>
+<circle cx="60.0" cy="830.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="60.0" y="834.0" class="n" fill="#9a9a9a">0,0</text>
+<circle cx="189.0" cy="780.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="189.0" y="784.0" class="n" fill="#9a9a9a">0,1</text>
+<circle cx="189.0" cy="880.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="189.0" y="884.0" class="n" fill="#9a9a9a">1,0</text>
+<circle cx="318.0" cy="830.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="318.0" y="834.0" class="n" fill="#9a9a9a">1,1</text>
+<circle cx="447.0" cy="780.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="447.0" y="784.0" class="n" fill="#9a9a9a">1,2</text>
+<circle cx="447.0" cy="880.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="447.0" y="884.0" class="n" fill="#9a9a9a">2,1</text>
+<circle cx="576.0" cy="830.0" r="19" fill="#aabbee" stroke="#1f4e9c" stroke-width="3"/><text x="576.0" y="834.0" class="n" fill="#1a1a1a">2,2</text>
+</g>
+<g class="f" id="f7" style="animation-delay:17.5s">
+<text x="40" y="36" class="cap">Step 7 of 9: α₃ of p₁ is processed (t = 20).</text>
+<circle cx="230.0" cy="124" r="10" fill="none" stroke="#c26a00" stroke-width="2"/>
+<circle cx="230.0" cy="124" r="5.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1.3"/>
+<circle cx="260.0" cy="162" r="10" fill="none" stroke="#c26a00" stroke-width="2"/>
+<circle cx="260.0" cy="162" r="5.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1.3"/>
+<circle cx="290.0" cy="200" r="5.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1.3"/>
+<circle cx="470.0" cy="124" r="10" fill="none" stroke="#c26a00" stroke-width="2"/>
+<circle cx="470.0" cy="124" r="5.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1.3"/>
+<circle cx="500.0" cy="162" r="10" fill="none" stroke="#c26a00" stroke-width="2"/>
+<circle cx="500.0" cy="162" r="5.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1.3"/>
+<circle cx="530.0" cy="200" r="5.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1.3"/>
+<circle cx="710.0" cy="124" r="10" fill="none" stroke="#1f4e9c" stroke-width="2.5"/>
+<circle cx="710.0" cy="124" r="5.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1.3"/>
+<circle cx="740.0" cy="162" r="5.5" fill="#fff" stroke="#1a1a1a" stroke-width="1.3"/>
+<circle cx="770.0" cy="200" r="5.5" fill="#fff" stroke="#9a9a9a" stroke-width="1.3"/>
+<text x="40" y="274" class="ttl">(b) Original rule, p₃ executes γ₁, γ₂, γ₃: 16 nodes generated, 7 retained, 9 removed.</text>
+<line x1="76.2" y1="381.7" x2="128.2" y2="419.1" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="76.2" y1="358.3" x2="128.2" y2="320.9" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="80.0" y1="370.0" x2="124.0" y2="370.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="162.2" y1="381.7" x2="214.2" y2="419.1" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="162.2" y1="358.3" x2="214.2" y2="320.9" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="162.2" y1="319.7" x2="214.2" y2="357.1" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="166.0" y1="308.0" x2="210.0" y2="308.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="248.2" y1="319.7" x2="300.2" y2="357.1" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="162.2" y1="420.3" x2="214.2" y2="382.9" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="166.0" y1="432.0" x2="210.0" y2="432.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="248.2" y1="420.3" x2="300.2" y2="382.9" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="252.0" y1="370.0" x2="296.0" y2="370.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="334.2" y1="381.7" x2="386.2" y2="419.1" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="334.2" y1="358.3" x2="386.2" y2="320.9" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="338.0" y1="370.0" x2="382.0" y2="370.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="420.2" y1="381.7" x2="472.2" y2="419.1" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#tip)"/>
+<line x1="420.2" y1="358.3" x2="472.2" y2="320.9" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#tip)"/>
+<line x1="420.2" y1="319.7" x2="472.2" y2="357.1" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#tip)"/>
+<line x1="424.0" y1="308.0" x2="468.0" y2="308.0" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="1.5 4" marker-end="url(#tip)"/>
+<line x1="506.2" y1="319.7" x2="558.2" y2="357.1" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#tip)"/>
+<line x1="420.2" y1="420.3" x2="472.2" y2="382.9" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="424.0" y1="432.0" x2="468.0" y2="432.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="506.2" y1="420.3" x2="558.2" y2="382.9" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#tip)"/>
+<line x1="510.0" y1="370.0" x2="554.0" y2="370.0" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="1.5 4" marker-end="url(#tip)"/>
+<line x1="592.2" y1="381.7" x2="644.2" y2="419.1" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#tip)"/>
+<circle cx="60.0" cy="370.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="60.0" y="374.0" class="n" fill="#9a9a9a">0,0,0</text>
+<circle cx="146.0" cy="370.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="146.0" y="374.0" class="n" fill="#9a9a9a">0,0,1</text>
+<circle cx="146.0" cy="308.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="146.0" y="312.0" class="n" fill="#9a9a9a">0,1,0</text>
+<circle cx="232.0" cy="308.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="232.0" y="312.0" class="n" fill="#9a9a9a">0,1,1</text>
+<circle cx="146.0" cy="432.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="146.0" y="436.0" class="n" fill="#9a9a9a">1,0,0</text>
+<circle cx="232.0" cy="432.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="232.0" y="436.0" class="n" fill="#9a9a9a">1,0,1</text>
+<circle cx="232.0" cy="370.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="232.0" y="374.0" class="n" fill="#9a9a9a">1,1,0</text>
+<circle cx="318.0" cy="370.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="318.0" y="374.0" class="n" fill="#9a9a9a">1,1,1</text>
+<circle cx="404.0" cy="370.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="404.0" y="374.0" class="n" fill="#1a1a1a">1,1,2</text>
+<circle cx="404.0" cy="308.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="404.0" y="312.0" class="n" fill="#1a1a1a">1,2,1</text>
+<circle cx="490.0" cy="308.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="490.0" y="312.0" class="n" fill="#1a1a1a">1,2,2</text>
+<circle cx="404.0" cy="432.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="404.0" y="436.0" class="n" fill="#9a9a9a">2,1,1</text>
+<circle cx="490.0" cy="432.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="490.0" y="436.0" class="n" fill="#1a1a1a">2,1,2</text>
+<circle cx="490.0" cy="370.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="490.0" y="374.0" class="n" fill="#1a1a1a">2,2,1</text>
+<circle cx="576.0" cy="370.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="576.0" y="374.0" class="n" fill="#1a1a1a">2,2,2</text>
+<circle cx="662.0" cy="432.0" r="19" fill="#aabbee" stroke="#1f4e9c" stroke-width="3"/><text x="662.0" y="436.0" class="n" fill="#1a1a1a">3,2,2</text>
+<text x="40" y="514" class="ttl">(c) Original rule, p₃ idle: 8 nodes generated, 8 retained, 0 removed.</text>
+<line x1="78.6" y1="617.2" x2="168.5" y2="652.0" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#tip)"/>
+<line x1="78.6" y1="602.8" x2="168.5" y2="568.0" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#tip)"/>
+<line x1="207.6" y1="567.2" x2="297.5" y2="602.0" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#tip)"/>
+<line x1="207.6" y1="652.8" x2="297.5" y2="618.0" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#tip)"/>
+<line x1="336.6" y1="617.2" x2="426.5" y2="652.0" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#tip)"/>
+<line x1="336.6" y1="602.8" x2="426.5" y2="568.0" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#tip)"/>
+<line x1="465.6" y1="567.2" x2="555.5" y2="602.0" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#tip)"/>
+<line x1="465.6" y1="652.8" x2="555.5" y2="618.0" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#tip)"/>
+<line x1="594.6" y1="617.2" x2="684.5" y2="652.0" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#tip)"/>
+<circle cx="60.0" cy="610.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="60.0" y="614.0" class="n" fill="#1a1a1a">0,0</text>
+<circle cx="189.0" cy="560.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="189.0" y="564.0" class="n" fill="#1a1a1a">0,1</text>
+<circle cx="189.0" cy="660.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="189.0" y="664.0" class="n" fill="#1a1a1a">1,0</text>
+<circle cx="318.0" cy="610.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="318.0" y="614.0" class="n" fill="#1a1a1a">1,1</text>
+<circle cx="447.0" cy="560.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="447.0" y="564.0" class="n" fill="#1a1a1a">1,2</text>
+<circle cx="447.0" cy="660.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="447.0" y="664.0" class="n" fill="#1a1a1a">2,1</text>
+<circle cx="576.0" cy="610.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="576.0" y="614.0" class="n" fill="#1a1a1a">2,2</text>
+<circle cx="705.0" cy="660.0" r="19" fill="#aabbee" stroke="#1f4e9c" stroke-width="3"/><text x="705.0" y="664.0" class="n" fill="#1a1a1a">3,2</text>
+<text x="40" y="734" class="ttl">(d) Timestamp-based pruning, p₃ idle: 8 nodes generated, 2 retained, 6 removed.</text>
+<line x1="78.6" y1="837.2" x2="168.5" y2="872.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="78.6" y1="822.8" x2="168.5" y2="788.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="207.6" y1="787.2" x2="297.5" y2="822.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="207.6" y1="872.8" x2="297.5" y2="838.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="336.6" y1="837.2" x2="426.5" y2="872.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="336.6" y1="822.8" x2="426.5" y2="788.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="465.6" y1="787.2" x2="555.5" y2="822.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="465.6" y1="872.8" x2="555.5" y2="838.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="594.6" y1="837.2" x2="684.5" y2="872.0" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#tip)"/>
+<circle cx="60.0" cy="830.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="60.0" y="834.0" class="n" fill="#9a9a9a">0,0</text>
+<circle cx="189.0" cy="780.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="189.0" y="784.0" class="n" fill="#9a9a9a">0,1</text>
+<circle cx="189.0" cy="880.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="189.0" y="884.0" class="n" fill="#9a9a9a">1,0</text>
+<circle cx="318.0" cy="830.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="318.0" y="834.0" class="n" fill="#9a9a9a">1,1</text>
+<circle cx="447.0" cy="780.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="447.0" y="784.0" class="n" fill="#9a9a9a">1,2</text>
+<circle cx="447.0" cy="880.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="447.0" y="884.0" class="n" fill="#9a9a9a">2,1</text>
+<circle cx="576.0" cy="830.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="576.0" y="834.0" class="n" fill="#1a1a1a">2,2</text>
+<circle cx="705.0" cy="880.0" r="19" fill="#aabbee" stroke="#1f4e9c" stroke-width="3"/><text x="705.0" y="884.0" class="n" fill="#1a1a1a">3,2</text>
+</g>
+<g class="f" id="f8" style="animation-delay:20.0s">
+<text x="40" y="36" class="cap">Step 8 of 9: β₃ of p₂ is processed (t = 21).</text>
+<circle cx="230.0" cy="124" r="10" fill="none" stroke="#c26a00" stroke-width="2"/>
+<circle cx="230.0" cy="124" r="5.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1.3"/>
+<circle cx="260.0" cy="162" r="10" fill="none" stroke="#c26a00" stroke-width="2"/>
+<circle cx="260.0" cy="162" r="5.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1.3"/>
+<circle cx="290.0" cy="200" r="5.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1.3"/>
+<circle cx="470.0" cy="124" r="10" fill="none" stroke="#c26a00" stroke-width="2"/>
+<circle cx="470.0" cy="124" r="5.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1.3"/>
+<circle cx="500.0" cy="162" r="10" fill="none" stroke="#c26a00" stroke-width="2"/>
+<circle cx="500.0" cy="162" r="5.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1.3"/>
+<circle cx="530.0" cy="200" r="5.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1.3"/>
+<circle cx="710.0" cy="124" r="5.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1.3"/>
+<circle cx="740.0" cy="162" r="10" fill="none" stroke="#1f4e9c" stroke-width="2.5"/>
+<circle cx="740.0" cy="162" r="5.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1.3"/>
+<circle cx="770.0" cy="200" r="5.5" fill="#fff" stroke="#9a9a9a" stroke-width="1.3"/>
+<text x="40" y="274" class="ttl">(b) Original rule, p₃ executes γ₁, γ₂, γ₃: 18 nodes generated, 7 retained, 11 removed.</text>
+<line x1="76.2" y1="381.7" x2="128.2" y2="419.1" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="76.2" y1="358.3" x2="128.2" y2="320.9" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="80.0" y1="370.0" x2="124.0" y2="370.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="162.2" y1="381.7" x2="214.2" y2="419.1" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="162.2" y1="358.3" x2="214.2" y2="320.9" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="162.2" y1="319.7" x2="214.2" y2="357.1" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="166.0" y1="308.0" x2="210.0" y2="308.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="248.2" y1="319.7" x2="300.2" y2="357.1" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="162.2" y1="420.3" x2="214.2" y2="382.9" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="166.0" y1="432.0" x2="210.0" y2="432.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="248.2" y1="420.3" x2="300.2" y2="382.9" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="252.0" y1="370.0" x2="296.0" y2="370.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="334.2" y1="381.7" x2="386.2" y2="419.1" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="334.2" y1="358.3" x2="386.2" y2="320.9" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="338.0" y1="370.0" x2="382.0" y2="370.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="420.2" y1="381.7" x2="472.2" y2="419.1" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#tip)"/>
+<line x1="420.2" y1="358.3" x2="472.2" y2="320.9" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#tip)"/>
+<line x1="420.2" y1="319.7" x2="472.2" y2="357.1" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="424.0" y1="308.0" x2="468.0" y2="308.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="506.2" y1="319.7" x2="558.2" y2="357.1" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#tip)"/>
+<line x1="420.2" y1="420.3" x2="472.2" y2="382.9" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="424.0" y1="432.0" x2="468.0" y2="432.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="506.2" y1="420.3" x2="558.2" y2="382.9" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#tip)"/>
+<line x1="510.0" y1="370.0" x2="554.0" y2="370.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="592.2" y1="381.7" x2="644.2" y2="419.1" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#tip)"/>
+<line x1="592.2" y1="358.3" x2="644.2" y2="320.9" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#tip)"/>
+<line x1="678.2" y1="319.7" x2="730.2" y2="357.1" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#tip)"/>
+<line x1="678.2" y1="420.3" x2="730.2" y2="382.9" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#tip)"/>
+<circle cx="60.0" cy="370.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="60.0" y="374.0" class="n" fill="#9a9a9a">0,0,0</text>
+<circle cx="146.0" cy="370.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="146.0" y="374.0" class="n" fill="#9a9a9a">0,0,1</text>
+<circle cx="146.0" cy="308.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="146.0" y="312.0" class="n" fill="#9a9a9a">0,1,0</text>
+<circle cx="232.0" cy="308.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="232.0" y="312.0" class="n" fill="#9a9a9a">0,1,1</text>
+<circle cx="146.0" cy="432.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="146.0" y="436.0" class="n" fill="#9a9a9a">1,0,0</text>
+<circle cx="232.0" cy="432.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="232.0" y="436.0" class="n" fill="#9a9a9a">1,0,1</text>
+<circle cx="232.0" cy="370.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="232.0" y="374.0" class="n" fill="#9a9a9a">1,1,0</text>
+<circle cx="318.0" cy="370.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="318.0" y="374.0" class="n" fill="#9a9a9a">1,1,1</text>
+<circle cx="404.0" cy="370.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="404.0" y="374.0" class="n" fill="#1a1a1a">1,1,2</text>
+<circle cx="404.0" cy="308.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="404.0" y="312.0" class="n" fill="#9a9a9a">1,2,1</text>
+<circle cx="490.0" cy="308.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="490.0" y="312.0" class="n" fill="#1a1a1a">1,2,2</text>
+<circle cx="404.0" cy="432.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="404.0" y="436.0" class="n" fill="#9a9a9a">2,1,1</text>
+<circle cx="490.0" cy="432.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="490.0" y="436.0" class="n" fill="#1a1a1a">2,1,2</text>
+<circle cx="490.0" cy="370.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="490.0" y="374.0" class="n" fill="#9a9a9a">2,2,1</text>
+<circle cx="576.0" cy="370.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="576.0" y="374.0" class="n" fill="#1a1a1a">2,2,2</text>
+<circle cx="662.0" cy="308.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="662.0" y="312.0" class="n" fill="#1a1a1a">2,3,2</text>
+<circle cx="662.0" cy="432.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="662.0" y="436.0" class="n" fill="#1a1a1a">3,2,2</text>
+<circle cx="748.0" cy="370.0" r="19" fill="#aabbee" stroke="#1f4e9c" stroke-width="3"/><text x="748.0" y="374.0" class="n" fill="#1a1a1a">3,3,2</text>
+<text x="40" y="514" class="ttl">(c) Original rule, p₃ idle: 10 nodes generated, 10 retained, 0 removed.</text>
+<line x1="78.6" y1="617.2" x2="168.5" y2="652.0" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#tip)"/>
+<line x1="78.6" y1="602.8" x2="168.5" y2="568.0" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#tip)"/>
+<line x1="207.6" y1="567.2" x2="297.5" y2="602.0" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#tip)"/>
+<line x1="207.6" y1="652.8" x2="297.5" y2="618.0" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#tip)"/>
+<line x1="336.6" y1="617.2" x2="426.5" y2="652.0" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#tip)"/>
+<line x1="336.6" y1="602.8" x2="426.5" y2="568.0" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#tip)"/>
+<line x1="465.6" y1="567.2" x2="555.5" y2="602.0" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#tip)"/>
+<line x1="465.6" y1="652.8" x2="555.5" y2="618.0" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#tip)"/>
+<line x1="594.6" y1="617.2" x2="684.5" y2="652.0" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#tip)"/>
+<line x1="594.6" y1="602.8" x2="684.5" y2="568.0" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#tip)"/>
+<line x1="723.6" y1="567.2" x2="813.5" y2="602.0" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#tip)"/>
+<line x1="723.6" y1="652.8" x2="813.5" y2="618.0" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#tip)"/>
+<circle cx="60.0" cy="610.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="60.0" y="614.0" class="n" fill="#1a1a1a">0,0</text>
+<circle cx="189.0" cy="560.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="189.0" y="564.0" class="n" fill="#1a1a1a">0,1</text>
+<circle cx="189.0" cy="660.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="189.0" y="664.0" class="n" fill="#1a1a1a">1,0</text>
+<circle cx="318.0" cy="610.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="318.0" y="614.0" class="n" fill="#1a1a1a">1,1</text>
+<circle cx="447.0" cy="560.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="447.0" y="564.0" class="n" fill="#1a1a1a">1,2</text>
+<circle cx="447.0" cy="660.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="447.0" y="664.0" class="n" fill="#1a1a1a">2,1</text>
+<circle cx="576.0" cy="610.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="576.0" y="614.0" class="n" fill="#1a1a1a">2,2</text>
+<circle cx="705.0" cy="560.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="705.0" y="564.0" class="n" fill="#1a1a1a">2,3</text>
+<circle cx="705.0" cy="660.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="705.0" y="664.0" class="n" fill="#1a1a1a">3,2</text>
+<circle cx="834.0" cy="610.0" r="19" fill="#aabbee" stroke="#1f4e9c" stroke-width="3"/><text x="834.0" y="614.0" class="n" fill="#1a1a1a">3,3</text>
+<text x="40" y="734" class="ttl">(d) Timestamp-based pruning, p₃ idle: 10 nodes generated, 4 retained, 6 removed.</text>
+<line x1="78.6" y1="837.2" x2="168.5" y2="872.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="78.6" y1="822.8" x2="168.5" y2="788.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="207.6" y1="787.2" x2="297.5" y2="822.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="207.6" y1="872.8" x2="297.5" y2="838.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="336.6" y1="837.2" x2="426.5" y2="872.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="336.6" y1="822.8" x2="426.5" y2="788.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="465.6" y1="787.2" x2="555.5" y2="822.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="465.6" y1="872.8" x2="555.5" y2="838.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="594.6" y1="837.2" x2="684.5" y2="872.0" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#tip)"/>
+<line x1="594.6" y1="822.8" x2="684.5" y2="788.0" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#tip)"/>
+<line x1="723.6" y1="787.2" x2="813.5" y2="822.0" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#tip)"/>
+<line x1="723.6" y1="872.8" x2="813.5" y2="838.0" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#tip)"/>
+<circle cx="60.0" cy="830.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="60.0" y="834.0" class="n" fill="#9a9a9a">0,0</text>
+<circle cx="189.0" cy="780.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="189.0" y="784.0" class="n" fill="#9a9a9a">0,1</text>
+<circle cx="189.0" cy="880.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="189.0" y="884.0" class="n" fill="#9a9a9a">1,0</text>
+<circle cx="318.0" cy="830.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="318.0" y="834.0" class="n" fill="#9a9a9a">1,1</text>
+<circle cx="447.0" cy="780.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="447.0" y="784.0" class="n" fill="#9a9a9a">1,2</text>
+<circle cx="447.0" cy="880.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="447.0" y="884.0" class="n" fill="#9a9a9a">2,1</text>
+<circle cx="576.0" cy="830.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="576.0" y="834.0" class="n" fill="#1a1a1a">2,2</text>
+<circle cx="705.0" cy="780.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="705.0" y="784.0" class="n" fill="#1a1a1a">2,3</text>
+<circle cx="705.0" cy="880.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="705.0" y="884.0" class="n" fill="#1a1a1a">3,2</text>
+<circle cx="834.0" cy="830.0" r="19" fill="#aabbee" stroke="#1f4e9c" stroke-width="3"/><text x="834.0" y="834.0" class="n" fill="#1a1a1a">3,3</text>
+</g>
+<g class="f" id="f9" style="animation-delay:22.5s">
+<text x="40" y="36" class="cap">Step 9 of 9: γ₃ of p₃ is processed (t = 22). In (c) and (d), p₃ is idle, so nothing changes there.</text>
+<circle cx="230.0" cy="124" r="10" fill="none" stroke="#c26a00" stroke-width="2"/>
+<circle cx="230.0" cy="124" r="5.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1.3"/>
+<circle cx="260.0" cy="162" r="10" fill="none" stroke="#c26a00" stroke-width="2"/>
+<circle cx="260.0" cy="162" r="5.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1.3"/>
+<circle cx="290.0" cy="200" r="5.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1.3"/>
+<circle cx="470.0" cy="124" r="10" fill="none" stroke="#c26a00" stroke-width="2"/>
+<circle cx="470.0" cy="124" r="5.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1.3"/>
+<circle cx="500.0" cy="162" r="10" fill="none" stroke="#c26a00" stroke-width="2"/>
+<circle cx="500.0" cy="162" r="5.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1.3"/>
+<circle cx="530.0" cy="200" r="5.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1.3"/>
+<circle cx="710.0" cy="124" r="5.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1.3"/>
+<circle cx="740.0" cy="162" r="5.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1.3"/>
+<circle cx="770.0" cy="200" r="10" fill="none" stroke="#1f4e9c" stroke-width="2.5"/>
+<circle cx="770.0" cy="200" r="5.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1.3"/>
+<text x="40" y="274" class="ttl">(b) Original rule, p₃ executes γ₁, γ₂, γ₃: 22 nodes generated, 7 retained, 15 removed.</text>
+<line x1="76.2" y1="381.7" x2="128.2" y2="419.1" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="76.2" y1="358.3" x2="128.2" y2="320.9" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="80.0" y1="370.0" x2="124.0" y2="370.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="162.2" y1="381.7" x2="214.2" y2="419.1" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="162.2" y1="358.3" x2="214.2" y2="320.9" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="162.2" y1="319.7" x2="214.2" y2="357.1" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="166.0" y1="308.0" x2="210.0" y2="308.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="248.2" y1="319.7" x2="300.2" y2="357.1" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="162.2" y1="420.3" x2="214.2" y2="382.9" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="166.0" y1="432.0" x2="210.0" y2="432.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="248.2" y1="420.3" x2="300.2" y2="382.9" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="252.0" y1="370.0" x2="296.0" y2="370.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="334.2" y1="381.7" x2="386.2" y2="419.1" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="334.2" y1="358.3" x2="386.2" y2="320.9" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="338.0" y1="370.0" x2="382.0" y2="370.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="420.2" y1="381.7" x2="472.2" y2="419.1" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="420.2" y1="358.3" x2="472.2" y2="320.9" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="420.2" y1="319.7" x2="472.2" y2="357.1" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="424.0" y1="308.0" x2="468.0" y2="308.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="506.2" y1="319.7" x2="558.2" y2="357.1" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="420.2" y1="420.3" x2="472.2" y2="382.9" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="424.0" y1="432.0" x2="468.0" y2="432.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="506.2" y1="420.3" x2="558.2" y2="382.9" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="510.0" y1="370.0" x2="554.0" y2="370.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="592.2" y1="381.7" x2="644.2" y2="419.1" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="592.2" y1="358.3" x2="644.2" y2="320.9" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="596.0" y1="370.0" x2="640.0" y2="370.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="678.2" y1="381.7" x2="730.2" y2="419.1" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#tip)"/>
+<line x1="678.2" y1="358.3" x2="730.2" y2="320.9" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#tip)"/>
+<line x1="678.2" y1="319.7" x2="730.2" y2="357.1" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#tip)"/>
+<line x1="682.0" y1="308.0" x2="726.0" y2="308.0" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="1.5 4" marker-end="url(#tip)"/>
+<line x1="764.2" y1="319.7" x2="816.2" y2="357.1" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#tip)"/>
+<line x1="678.2" y1="420.3" x2="730.2" y2="382.9" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#tip)"/>
+<line x1="682.0" y1="432.0" x2="726.0" y2="432.0" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="1.5 4" marker-end="url(#tip)"/>
+<line x1="764.2" y1="420.3" x2="816.2" y2="382.9" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#tip)"/>
+<line x1="768.0" y1="370.0" x2="812.0" y2="370.0" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="1.5 4" marker-end="url(#tip)"/>
+<circle cx="60.0" cy="370.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="60.0" y="374.0" class="n" fill="#9a9a9a">0,0,0</text>
+<circle cx="146.0" cy="370.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="146.0" y="374.0" class="n" fill="#9a9a9a">0,0,1</text>
+<circle cx="146.0" cy="308.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="146.0" y="312.0" class="n" fill="#9a9a9a">0,1,0</text>
+<circle cx="232.0" cy="308.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="232.0" y="312.0" class="n" fill="#9a9a9a">0,1,1</text>
+<circle cx="146.0" cy="432.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="146.0" y="436.0" class="n" fill="#9a9a9a">1,0,0</text>
+<circle cx="232.0" cy="432.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="232.0" y="436.0" class="n" fill="#9a9a9a">1,0,1</text>
+<circle cx="232.0" cy="370.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="232.0" y="374.0" class="n" fill="#9a9a9a">1,1,0</text>
+<circle cx="318.0" cy="370.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="318.0" y="374.0" class="n" fill="#9a9a9a">1,1,1</text>
+<circle cx="404.0" cy="370.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="404.0" y="374.0" class="n" fill="#9a9a9a">1,1,2</text>
+<circle cx="404.0" cy="308.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="404.0" y="312.0" class="n" fill="#9a9a9a">1,2,1</text>
+<circle cx="490.0" cy="308.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="490.0" y="312.0" class="n" fill="#9a9a9a">1,2,2</text>
+<circle cx="404.0" cy="432.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="404.0" y="436.0" class="n" fill="#9a9a9a">2,1,1</text>
+<circle cx="490.0" cy="432.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="490.0" y="436.0" class="n" fill="#9a9a9a">2,1,2</text>
+<circle cx="490.0" cy="370.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="490.0" y="374.0" class="n" fill="#9a9a9a">2,2,1</text>
+<circle cx="576.0" cy="370.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="576.0" y="374.0" class="n" fill="#9a9a9a">2,2,2</text>
+<circle cx="662.0" cy="370.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="662.0" y="374.0" class="n" fill="#1a1a1a">2,2,3</text>
+<circle cx="662.0" cy="308.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="662.0" y="312.0" class="n" fill="#1a1a1a">2,3,2</text>
+<circle cx="748.0" cy="308.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="748.0" y="312.0" class="n" fill="#1a1a1a">2,3,3</text>
+<circle cx="662.0" cy="432.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="662.0" y="436.0" class="n" fill="#1a1a1a">3,2,2</text>
+<circle cx="748.0" cy="432.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="748.0" y="436.0" class="n" fill="#1a1a1a">3,2,3</text>
+<circle cx="748.0" cy="370.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="748.0" y="374.0" class="n" fill="#1a1a1a">3,3,2</text>
+<circle cx="834.0" cy="370.0" r="19" fill="#aabbee" stroke="#1f4e9c" stroke-width="3"/><text x="834.0" y="374.0" class="n" fill="#1a1a1a">3,3,3</text>
+<text x="40" y="514" class="ttl">(c) Original rule, p₃ idle: 10 nodes generated, 10 retained, 0 removed.</text>
+<line x1="78.6" y1="617.2" x2="168.5" y2="652.0" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#tip)"/>
+<line x1="78.6" y1="602.8" x2="168.5" y2="568.0" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#tip)"/>
+<line x1="207.6" y1="567.2" x2="297.5" y2="602.0" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#tip)"/>
+<line x1="207.6" y1="652.8" x2="297.5" y2="618.0" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#tip)"/>
+<line x1="336.6" y1="617.2" x2="426.5" y2="652.0" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#tip)"/>
+<line x1="336.6" y1="602.8" x2="426.5" y2="568.0" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#tip)"/>
+<line x1="465.6" y1="567.2" x2="555.5" y2="602.0" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#tip)"/>
+<line x1="465.6" y1="652.8" x2="555.5" y2="618.0" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#tip)"/>
+<line x1="594.6" y1="617.2" x2="684.5" y2="652.0" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#tip)"/>
+<line x1="594.6" y1="602.8" x2="684.5" y2="568.0" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#tip)"/>
+<line x1="723.6" y1="567.2" x2="813.5" y2="602.0" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#tip)"/>
+<line x1="723.6" y1="652.8" x2="813.5" y2="618.0" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#tip)"/>
+<circle cx="60.0" cy="610.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="60.0" y="614.0" class="n" fill="#1a1a1a">0,0</text>
+<circle cx="189.0" cy="560.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="189.0" y="564.0" class="n" fill="#1a1a1a">0,1</text>
+<circle cx="189.0" cy="660.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="189.0" y="664.0" class="n" fill="#1a1a1a">1,0</text>
+<circle cx="318.0" cy="610.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="318.0" y="614.0" class="n" fill="#1a1a1a">1,1</text>
+<circle cx="447.0" cy="560.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="447.0" y="564.0" class="n" fill="#1a1a1a">1,2</text>
+<circle cx="447.0" cy="660.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="447.0" y="664.0" class="n" fill="#1a1a1a">2,1</text>
+<circle cx="576.0" cy="610.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="576.0" y="614.0" class="n" fill="#1a1a1a">2,2</text>
+<circle cx="705.0" cy="560.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="705.0" y="564.0" class="n" fill="#1a1a1a">2,3</text>
+<circle cx="705.0" cy="660.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="705.0" y="664.0" class="n" fill="#1a1a1a">3,2</text>
+<circle cx="834.0" cy="610.0" r="19" fill="#aabbee" stroke="#1f4e9c" stroke-width="3"/><text x="834.0" y="614.0" class="n" fill="#1a1a1a">3,3</text>
+<text x="40" y="734" class="ttl">(d) Timestamp-based pruning, p₃ idle: 10 nodes generated, 4 retained, 6 removed.</text>
+<line x1="78.6" y1="837.2" x2="168.5" y2="872.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="78.6" y1="822.8" x2="168.5" y2="788.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="207.6" y1="787.2" x2="297.5" y2="822.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="207.6" y1="872.8" x2="297.5" y2="838.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="336.6" y1="837.2" x2="426.5" y2="872.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="336.6" y1="822.8" x2="426.5" y2="788.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="465.6" y1="787.2" x2="555.5" y2="822.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="465.6" y1="872.8" x2="555.5" y2="838.0" stroke="#c8c8c8" stroke-width="1"/>
+<line x1="594.6" y1="837.2" x2="684.5" y2="872.0" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#tip)"/>
+<line x1="594.6" y1="822.8" x2="684.5" y2="788.0" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#tip)"/>
+<line x1="723.6" y1="787.2" x2="813.5" y2="822.0" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#tip)"/>
+<line x1="723.6" y1="872.8" x2="813.5" y2="838.0" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#tip)"/>
+<circle cx="60.0" cy="830.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="60.0" y="834.0" class="n" fill="#9a9a9a">0,0</text>
+<circle cx="189.0" cy="780.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="189.0" y="784.0" class="n" fill="#9a9a9a">0,1</text>
+<circle cx="189.0" cy="880.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="189.0" y="884.0" class="n" fill="#9a9a9a">1,0</text>
+<circle cx="318.0" cy="830.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="318.0" y="834.0" class="n" fill="#9a9a9a">1,1</text>
+<circle cx="447.0" cy="780.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="447.0" y="784.0" class="n" fill="#9a9a9a">1,2</text>
+<circle cx="447.0" cy="880.0" r="19" fill="#fff" stroke="#9a9a9a" stroke-dasharray="4 3"/><text x="447.0" y="884.0" class="n" fill="#9a9a9a">2,1</text>
+<circle cx="576.0" cy="830.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="576.0" y="834.0" class="n" fill="#1a1a1a">2,2</text>
+<circle cx="705.0" cy="780.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="705.0" y="784.0" class="n" fill="#1a1a1a">2,3</text>
+<circle cx="705.0" cy="880.0" r="19" fill="#e3ebfa" stroke="#1f4e9c" stroke-width="1.2"/><text x="705.0" y="884.0" class="n" fill="#1a1a1a">3,2</text>
+<circle cx="834.0" cy="830.0" r="19" fill="#aabbee" stroke="#1f4e9c" stroke-width="3"/><text x="834.0" y="834.0" class="n" fill="#1a1a1a">3,3</text>
+</g>
+</svg>
