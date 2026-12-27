@@ -8,7 +8,7 @@ coverage rule alone the sliding window keeps every frontier. These variants are
 used by ``experiments/Silent_Process`` to compare that rule with timestamp
 pruning.
 
-Two transformations are available:
+Three transformations are available:
 
 ``standby NAME``
     Add a process ``NAME`` that has only its initial event, for example a
@@ -24,8 +24,16 @@ Two transformations are available:
     exchanges no messages, since dropping a send or a receive would break the
     vector clocks of the other processes.
 
+``slow NAME EVERY``
+    Add a process ``NAME`` that reports rarely: besides its initial event it
+    has one local event after every ``EVERY`` noninitial events of the other
+    processes. The new events carry no propositions, exchange no messages, and
+    take the timestamp of the event they follow. ``standby`` is the limit of
+    this as ``EVERY`` grows.
+
 Usage:
     python tools/make_silent_process_trace.py IN.csv OUT.csv standby P4
+    python tools/make_silent_process_trace.py IN.csv OUT.csv slow P4 100
     python tools/make_silent_process_trace.py IN.csv OUT.csv silence A5 0.5
 """
 
@@ -79,6 +87,41 @@ def add_standby(
     return [initial] + rows
 
 
+def add_slow(
+    head: List[str], columns: List[str], rows: List[List[str]], name: str, every: int
+) -> List[List[str]]:
+    """Add a process with one local event after every ``every`` events of the others."""
+    if every < 1:
+        raise ValueError("EVERY must be at least 1")
+    col: Dict[str, int] = {c: i for i, c in enumerate(columns)}
+    others = [entry.split(":")[0] for entry in rows[0][col["vc"]].split(";")]
+    initial_ids = {
+        row[col["eid"]]
+        for row in rows
+        if sum(int(entry.split(":")[1]) for entry in row[col["vc"]].split(";")) == 1
+    }
+    rows = add_standby(head, columns, rows, name)
+    head.append(f"# variant: process {name} reports once every {every} events")
+
+    result: List[List[str]] = []
+    seen, own = 0, 1
+    for row in rows:
+        result.append(row)
+        if row[col["processes"]] == name or row[col["eid"]] in initial_ids:
+            continue
+        seen += 1
+        if seen % every == 0:
+            own += 1
+            tick = [""] * len(columns)
+            tick[col["eid"]] = f"{name.lower()}_tick_{own - 1}"
+            tick[col["processes"]] = name
+            tick[col["vc"]] = ";".join(f"{p}:0" for p in others) + f";{name}:{own}"
+            tick[col["timestamp"]] = row[col["timestamp"]]
+            tick[col["event_type"]] = "local"
+            result.append(tick)
+    return result
+
+
 def silence(
     head: List[str], columns: List[str], rows: List[List[str]], process: str, fraction: float
 ) -> List[List[str]]:
@@ -114,6 +157,9 @@ def main() -> None:
     sub = parser.add_subparsers(dest="mode", required=True)
     standby = sub.add_parser("standby", help="Add a process with only an initial event")
     standby.add_argument("name", help="Name of the new process")
+    slow = sub.add_parser("slow", help="Add a process that reports rarely")
+    slow.add_argument("name", help="Name of the new process")
+    slow.add_argument("every", type=int, help="Events of the others per event of the process")
     quiet = sub.add_parser("silence", help="Stop the reports of a process part-way through")
     quiet.add_argument("process", help="Process to silence (must not exchange messages)")
     quiet.add_argument("fraction", type=float, help="Fraction of the time span to keep")
@@ -122,6 +168,8 @@ def main() -> None:
     head, columns, rows = _read(args.input)
     if args.mode == "standby":
         rows = add_standby(head, columns, rows, args.name)
+    elif args.mode == "slow":
+        rows = add_slow(head, columns, rows, args.name, args.every)
     else:
         rows = silence(head, columns, rows, args.process, args.fraction)
     args.output.parent.mkdir(parents=True, exist_ok=True)

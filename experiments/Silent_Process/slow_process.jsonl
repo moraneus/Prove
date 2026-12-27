@@ -1,0 +1,12 @@
+{"case": "uav", "every": 10, "mode": "original", "satisfied": true, "time": 1.65, "mem_mb": 50.8, "created": 12820, "retained": 63, "live": 64, "ts_removed": 0}
+{"case": "uav", "every": 10, "mode": "augmented", "satisfied": true, "time": 1.54, "mem_mb": 50.5, "created": 12820, "retained": 6, "live": 8, "ts_removed": 12815}
+{"case": "uav", "every": 100, "mode": "original", "satisfied": true, "time": 1.57, "mem_mb": 48.4, "created": 10271, "retained": 103, "live": 106, "ts_removed": 0}
+{"case": "uav", "every": 100, "mode": "augmented", "satisfied": true, "time": 1.39, "mem_mb": 48.6, "created": 10271, "retained": 6, "live": 8, "ts_removed": 10268}
+{"case": "uav", "every": 1000, "mode": "original", "satisfied": true, "time": 2.67, "mem_mb": 52.5, "created": 10017, "retained": 1003, "live": 1006, "ts_removed": 0}
+{"case": "uav", "every": 1000, "mode": "augmented", "satisfied": true, "time": 1.29, "mem_mb": 47.7, "created": 10017, "retained": 4, "live": 8, "ts_removed": 10014}
+{"case": "2pc", "every": 10, "mode": "original", "satisfied": true, "time": 3.4, "mem_mb": 44.5, "created": 41705, "retained": 93, "live": 94, "ts_removed": 0}
+{"case": "2pc", "every": 10, "mode": "augmented", "satisfied": true, "time": 3.5, "mem_mb": 44.5, "created": 41705, "retained": 32, "live": 80, "ts_removed": 41562}
+{"case": "2pc", "every": 100, "mode": "original", "satisfied": true, "time": 2.84, "mem_mb": 44.3, "created": 29025, "retained": 319, "live": 334, "ts_removed": 0}
+{"case": "2pc", "every": 100, "mode": "augmented", "satisfied": true, "time": 2.26, "mem_mb": 42.4, "created": 29025, "retained": 32, "live": 80, "ts_removed": 28991}
+{"case": "2pc", "every": 1000, "mode": "original", "satisfied": true, "time": 7.15, "mem_mb": 61.4, "created": 27748, "retained": 2802, "live": 2807, "ts_removed": 0}
+{"case": "2pc", "every": 1000, "mode": "augmented", "satisfied": true, "time": 2.05, "mem_mb": 42.3, "created": 27748, "retained": 24, "live": 64, "ts_removed": 27727}
