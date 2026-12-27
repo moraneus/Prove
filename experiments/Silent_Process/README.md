@@ -136,6 +136,36 @@ The committed results come from a single run per configuration. The original
 and augmented runs were executed one at a time; the reference runs for
 ε ∈ {0.5, 1} were executed four at a time, and only their verdicts are used.
 
+## Slow process
+
+A process that never reports is the limit of a process that reports rarely.
+`run_slow_process.py` measures the cases in between:
+
+```bash
+python experiments/Silent_Process/run_slow_process.py
+```
+
+The `slow NAME EVERY` transformation of `tools/make_silent_process_trace.py`
+adds a process that has one local event after every `EVERY` events of the other
+processes. The new events carry no propositions and exchange no messages, so
+the properties are unchanged. The script uses the UAV and 2PC traces of 10k
+events with k = 10, 100 and 1000, at ε = 0.5, in both configurations, and exits
+with status 1 if the two runs of a setting disagree on the verdict. It takes a
+few minutes.
+
+See [slow_process.md](slow_process.md). In short, on an Apple M1:
+
+- With the original rule a frontier is removed only after the added process
+  reports its next event, so the peak number of retained frontiers grows with
+  k: about 100, 1,000 and 10,000 on UAV for k = 100, 1000 and a standby
+  process. With the augmented configuration it stays at 6 or fewer on UAV and
+  at 32 or fewer on 2PC.
+- The time gain needs a long gap. For k = 10 and 100 the two configurations
+  take about the same time (within 20%); for k = 1000 the augmented
+  configuration is 2 to 3.5 times faster; for a standby process it is 24 to 48
+  times faster.
+- The verdicts agree in all six settings.
+
 ## Delayed reports
 
 In the runs above every trace is replayed in timestamp order, so no report
