@@ -1,0 +1,27 @@
+{"order": "delayed", "size": "1k", "eps": "0", "mode": "original", "D": 0.5, "verdict": "VIOL", "time": 0.31, "mem_mb": 30.3, "created": 997, "peak_retained": 997, "peak_live": 997, "ts_removed": 0}
+{"order": "delayed", "size": "1k", "eps": "0", "mode": "augmented", "D": 0.5, "verdict": "VIOL", "time": 0.12, "mem_mb": 26.6, "created": 997, "peak_retained": 3, "peak_live": 6, "ts_removed": 994}
+{"order": "inorder", "size": "1k", "eps": "0", "mode": "augmented", "D": 0.5, "verdict": "VIOL", "time": 0.13, "mem_mb": 26.5, "created": 997, "peak_retained": 3, "peak_live": 5, "ts_removed": 994}
+{"order": "delayed", "size": "1k", "eps": "0.5", "mode": "original", "D": 1.0, "verdict": "SAT", "time": 0.74, "mem_mb": 44.6, "created": 2858, "peak_retained": 2858, "peak_live": 2858, "ts_removed": 0}
+{"order": "delayed", "size": "1k", "eps": "0.5", "mode": "augmented", "D": 1.0, "verdict": "SAT", "time": 0.27, "mem_mb": 26.8, "created": 2858, "peak_retained": 18, "peak_live": 36, "ts_removed": 2850}
+{"order": "inorder", "size": "1k", "eps": "0.5", "mode": "augmented", "D": 1.0, "verdict": "SAT", "time": 0.27, "mem_mb": 26.8, "created": 2858, "peak_retained": 18, "peak_live": 30, "ts_removed": 2850}
+{"order": "delayed", "size": "1k", "eps": "1", "mode": "original", "D": 1.5, "verdict": "SAT", "time": 1.89, "mem_mb": 66.9, "created": 6170, "peak_retained": 6170, "peak_live": 6170, "ts_removed": 0}
+{"order": "delayed", "size": "1k", "eps": "1", "mode": "augmented", "D": 1.5, "verdict": "SAT", "time": 0.56, "mem_mb": 27.1, "created": 6170, "peak_retained": 48, "peak_live": 88, "ts_removed": 6158}
+{"order": "inorder", "size": "1k", "eps": "1", "mode": "augmented", "D": 1.5, "verdict": "SAT", "time": 0.55, "mem_mb": 27.0, "created": 6170, "peak_retained": 48, "peak_live": 64, "ts_removed": 6158}
+{"order": "delayed", "size": "10k", "eps": "0", "mode": "original", "D": 0.5, "verdict": "VIOL", "time": 22.91, "mem_mb": 79.8, "created": 9997, "peak_retained": 9997, "peak_live": 9997, "ts_removed": 0}
+{"order": "delayed", "size": "10k", "eps": "0", "mode": "augmented", "D": 0.5, "verdict": "VIOL", "time": 0.66, "mem_mb": 39.9, "created": 9997, "peak_retained": 5, "peak_live": 6, "ts_removed": 9992}
+{"order": "inorder", "size": "10k", "eps": "0", "mode": "augmented", "D": 0.5, "verdict": "VIOL", "time": 0.67, "mem_mb": 40.0, "created": 9997, "peak_retained": 5, "peak_live": 6, "ts_removed": 9992}
+{"order": "delayed", "size": "10k", "eps": "0.5", "mode": "original", "D": 1.0, "verdict": "SAT", "time": 103.73, "mem_mb": 209.3, "created": 27622, "peak_retained": 27622, "peak_live": 27622, "ts_removed": 0}
+{"order": "delayed", "size": "10k", "eps": "0.5", "mode": "augmented", "D": 1.0, "verdict": "SAT", "time": 2.14, "mem_mb": 40.5, "created": 27622, "peak_retained": 24, "peak_live": 37, "ts_removed": 27598}
+{"order": "inorder", "size": "10k", "eps": "0.5", "mode": "augmented", "D": 1.0, "verdict": "SAT", "time": 2.09, "mem_mb": 40.4, "created": 27622, "peak_retained": 24, "peak_live": 34, "ts_removed": 27598}
+{"order": "delayed", "size": "10k", "eps": "1", "mode": "original", "D": 1.5, "verdict": "SAT", "time": 215.21, "mem_mb": 411.5, "created": 59855, "peak_retained": 59855, "peak_live": 59855, "ts_removed": 0}
+{"order": "delayed", "size": "10k", "eps": "1", "mode": "augmented", "D": 1.5, "verdict": "SAT", "time": 5.0, "mem_mb": 40.7, "created": 59855, "peak_retained": 48, "peak_live": 96, "ts_removed": 59809}
+{"order": "inorder", "size": "10k", "eps": "1", "mode": "augmented", "D": 1.5, "verdict": "SAT", "time": 4.99, "mem_mb": 40.7, "created": 59855, "peak_retained": 48, "peak_live": 80, "ts_removed": 59809}
+{"order": "delayed", "size": "100k", "eps": "0", "mode": "original", "D": 0.5, "timeout": 600}
+{"order": "delayed", "size": "100k", "eps": "0", "mode": "augmented", "D": 0.5, "verdict": "VIOL", "time": 6.28, "mem_mb": 190.4, "created": 99999, "peak_retained": 3, "peak_live": 7, "ts_removed": 99996}
+{"order": "inorder", "size": "100k", "eps": "0", "mode": "augmented", "D": 0.5, "verdict": "VIOL", "time": 6.37, "mem_mb": 190.0, "created": 99999, "peak_retained": 3, "peak_live": 7, "ts_removed": 99996}
+{"order": "delayed", "size": "100k", "eps": "0.5", "mode": "original", "D": 1.0, "timeout": 600}
+{"order": "delayed", "size": "100k", "eps": "0.5", "mode": "augmented", "D": 1.0, "verdict": "SAT", "time": 20.6, "mem_mb": 191.5, "created": 275867, "peak_retained": 18, "peak_live": 40, "ts_removed": 275859}
+{"order": "inorder", "size": "100k", "eps": "0.5", "mode": "augmented", "D": 1.0, "verdict": "SAT", "time": 20.65, "mem_mb": 191.0, "created": 275867, "peak_retained": 18, "peak_live": 34, "ts_removed": 275859}
+{"order": "delayed", "size": "100k", "eps": "1", "mode": "original", "D": 1.5, "timeout": 600}
+{"order": "delayed", "size": "100k", "eps": "1", "mode": "augmented", "D": 1.5, "verdict": "SAT", "time": 51.24, "mem_mb": 191.8, "created": 598229, "peak_retained": 48, "peak_live": 96, "ts_removed": 598216}
+{"order": "inorder", "size": "100k", "eps": "1", "mode": "augmented", "D": 1.5, "verdict": "SAT", "time": 51.6, "mem_mb": 191.2, "created": 598229, "peak_retained": 48, "peak_live": 80, "ts_removed": 598216}
