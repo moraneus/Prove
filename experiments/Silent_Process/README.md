@@ -135,3 +135,42 @@ See [results.md](results.md). In short, on an Apple M1:
 The committed results come from a single run per configuration. The original
 and augmented runs were executed one at a time; the reference runs for
 ε ∈ {0.5, 1} were executed four at a time, and only their verdicts are used.
+
+## Delayed reports
+
+In the runs above every trace is replayed in timestamp order, so no report
+arrives after a report with a larger timestamp. `run_delayed_reports.py` repeats
+the comparison on `2pc_standby` with late reports:
+
+```bash
+python experiments/Silent_Process/run_delayed_reports.py
+```
+
+`tools/make_delayed_report_trace.py` gives every noninitial event a delivery
+delay of 0 to 500 ms (whole milliseconds, fixed seed) and writes the rows in
+order of arrival. Only the order of the rows changes: the events, timestamps,
+vector clocks and propositions are the same, so the partial order and the
+verdict are unchanged. On the 100k trace, 26,935 reports arrive after a report
+with a larger timestamp.
+
+With latency bound L = 0.5 the reporting slack is D = L + ε. For each size and
+ε ∈ {0, 0.5, 1} the script runs the original rule and the augmented
+configuration on the delayed trace, and the augmented configuration on the
+undelayed trace with the same options. It exits with status 1 if two finished
+runs of the same size and ε disagree on the verdict. It needs GNU `gtime` and
+`gtimeout`, and takes about 45 minutes.
+
+See [delayed_reports.md](delayed_reports.md). In short, on an Apple M1:
+
+- The two configurations agree on the verdict in all six settings in which both
+  finish, and every verdict equals that of the undelayed trace: `VIOLATED` at
+  ε = 0, `SATISFIED` at ε = 0.5 and 1.
+- With the augmented configuration, late reports change neither the peak number
+  of retained frontiers nor the time (within 8%). Only the peak number of live
+  frontiers rises, by at most 24.
+- The gain over the original rule is the same as without delays: up to 48 times
+  at 10k events, and at 100k events the original rule exceeds the timeout.
+
+Time and memory here are those of the whole process, measured with GNU time, as
+in the four `Safety_*` experiments. `run_experiment.py` measures inside the
+process, so its times do not include interpreter start-up.
